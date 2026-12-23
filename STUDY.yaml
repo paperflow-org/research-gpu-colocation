@@ -1,0 +1,5 @@
+name: gpu-colocation
+title: How do bandwidth and occupancy affect response latency when small models share one GPU?
+schema_version: "1.0"
+language: en
+purpose: Measure how GPU bandwidth and occupancy affect response latency when several small models are loaded on a single GPU, across text, image and ASR workloads and several HPC GPU types.

@@ -1,0 +1,4 @@
+schema_version: "1.0"
+main_claim: "Working claim, not yet tested: when several small models share one GPU, bandwidth and occupancy affect how fast each of them responds."
+selected: []
+excluded: []
