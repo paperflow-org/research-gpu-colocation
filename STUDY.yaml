@@ -1,5 +1,5 @@
 name: gpu-colocation
-title: When should several small models share one GPU, and what sets the limit?
+title: When do replicas of a small model beat batching on one GPU?
 schema_version: "1.0"
 language: en
-purpose: Find which resource caps the number of small models one GPU can serve at once, and turn that into a recommendation on whether to colocate them when the card is paid for by time.
+purpose: Find when running several processes of one small model on a GPU serves more requests than one process with batching, which resource decides it, and how to tell before deploying when the card is paid for by time.

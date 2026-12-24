@@ -1,0 +1,12 @@
+id: S-018
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: article-journal
+  title: "Mind the Memory Gap: Unveiling GPU Bottlenecks in Large-Batch LLM Inference"
+  authors: ["Pol G. Recasens", "Ferran Agullo", "Yue Zhu", "Chen Wang", "Eun Kyung Lee", "Olivier Tardieu", "Jordi Torres", "Josep Ll. Berral"]
+  year: 2025
+  container: "arXiv preprint arXiv:2503.08311"
+url: https://arxiv.org/abs/2503.08311
+tags: [innovation-survey, read-key-passages]

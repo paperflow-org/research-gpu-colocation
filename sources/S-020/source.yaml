@@ -1,0 +1,10 @@
+id: S-020
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: article-journal
+  title: "Beyond Utilization: Energy-Conscious GPU Sharing for Inference Serving"
+  authors: ["Prasoon Sinha", "Dimitrios Liakopoulos", "Nathan Lemma", "Neeraja J. Yadwadkar"]
+url: https://ut-sysml.ece.utexas.edu/publications/prints/sosp2026_sinha.pdf
+tags: [innovation-survey, read-key-passages]

@@ -2,8 +2,8 @@ id: I-003
 schema_version: "1.0"
 drafted_by: kun-yu
 drafted_at: 2026-12-23
-title: "Bracketing from solo profiles the load up to which colocation halves GPU-hours"
-statement: "Whether the sum of the three models' solo GPU busy shares (at most 0.5, or above 1.0) is enough to say beforehand where colocating a text, an image and an ASR model on L40S and H200 halves the GPU-hours and where it does not. That savings fade with load is already known (S-013), and provisioning from profiles with a fitted interference model exists (S-005), so what is new is narrow: a bound that needs no fitted model, tested against measured colocation."
+title: "Bracketing from the solo profile the load up to which replicas halve GPU-hours"
+statement: "Whether the solo GPU busy shares of two request streams (adding to at most 0.5, or above 1.0) are enough to say beforehand where two replicas of a text, image or ASR model on L40S and H200 halve the GPU-hours and where they do not. That savings fade with load is already known (S-013), and provisioning from profiles with a fitted interference model exists (S-005), so what is new is narrow: a bound that needs no fitted model, tested against measured runs."
 hypothesis: H-003
 type: advance
 status: active

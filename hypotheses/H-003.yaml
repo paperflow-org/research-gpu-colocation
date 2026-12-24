@@ -2,11 +2,16 @@ id: H-003
 schema_version: "1.0"
 drafted_by: kun-yu
 drafted_at: 2026-12-23
-title: "Colocation halves the GPU-hours only up to a load that solo profiles can bracket"
-statement: "For the text, image and ASR models, colocating them as the rule accepts halves the GPU-hours of one model per card, where each single model may use batching, only up to a per-model request load, and solo profiles bracket that load before any colocation is measured. With three request streams, halving means that all three share one card."
-prediction: "With each stream at the same fraction of its model's solo capacity, the ratio of GPU-hours (colocated over one model per card, equal request streams and latency limit) is at most 0.5 wherever the three models' solo GPU busy shares at those request rates add to at most 0.5, and above 0.5 wherever they add to more than 1.0, on both L40S and H200. Refuted if the whole interval of the ratio is above 0.5 at a load of the first kind, or at or below 0.5 at a load of the second kind. Between the two nothing is predicted; the highest tested load that still halves the GPU-hours is reported for each card. The busy-share bounds 0.5 and 1.0 and the ratio 0.5 are proposed, not yet agreed. The solo profiles and a probe with synthetic loads were seen before this was written; the three models have not been measured colocated."
+title: "Replicas halve the GPU-hours only up to a load that the solo profile can bracket"
+statement: "For each of the text, image and ASR models, two replicas on one card, each serving its own request stream, halve the GPU-hours of one instance per stream, where that instance may use batching, only up to a per-stream load, and the solo profile brackets that load before any replica run is measured."
+prediction: "With both streams at the same fraction of one instance's solo capacity, the ratio of GPU-hours (two replicas on one card over one instance per card, equal streams and latency limit) is at most 0.5 wherever the two streams' solo GPU busy shares add to at most 0.5, and above 0.5 wherever they add to more than 1.0, on both L40S and H200. Refuted if the whole interval of the ratio is above 0.5 at a load of the first kind, or at or below 0.5 at a load of the second kind. Between the two nothing is predicted. The bounds 0.5 and 1.0 and the ratio 0.5 are proposed, not yet agreed. The solo profiles and a probe with synthetic loads were seen before this was written; no replica run has been measured."
 lifecycle: draft
 basis: []
 expects: []
 changes:
+  - {date: 2026-12-23, what: "Two replicas of one model replace the colocation of three different models", why: "The study owner said each card runs replicas of one model; different models are not mixed"}
   - {date: 2026-12-23, what: "Changed the claim from a single saving of at least half to the load range in which it holds, bracketed from solo profiles", why: "Prior work already shows savings from GPU sharing at light load that fade as load rises (S-013); asked for by the study owner"}
+innovation_waiver:
+  by: kun-yu
+  date: 2026-12-23
+  reason: "Run as a control check, not as a new result: savings from GPU sharing that fade as load rises are already reported (S-013). The bound from solo GPU busy shares is kept as something to check, not as a contribution (I-003)."

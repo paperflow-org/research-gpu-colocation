@@ -6,7 +6,7 @@ title: Per-client MPS thread limit as protection for a short-kernel model beside
 statement: "Under NVIDIA MPS, the text model (short kernels) beside the image model at batch 8 (long kernels) is measured with and without a 50 percent per-client thread limit on L40S and H200, as the ratio of p95 to solo p95. No source found so far tests this pairing with an MPS thread limit as the protection."
 hypothesis: H-004
 type: advance
-status: active
+status: retired
 search:
   - {where: "OpenAlex", query: "Tally non-intrusive performance isolation concurrent deep learning GPU", date: 2026-12-23, by: kun-yu, result: "6 hits; Tally (2025, S-008) closest; CTRL, KerColle and LegoMPS (2026) surfaced, not read"}
   - {where: "OpenAlex", query: "GSLICE self-adaptive GPU resource allocation MPS", date: 2026-12-23, by: kun-yu, result: "5 hits; GSLICE (2020, S-010) found, not reached"}

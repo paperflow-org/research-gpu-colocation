@@ -1,0 +1,12 @@
+id: S-016
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: article-journal
+  title: "PairSight: Characterizing and Predicting Operator-Level Interference in GPU Sharing for DNN Inference"
+  authors: ["Xiao Liu", "Yujia Fu", "Yue Yu", "Dan Huang"]
+  year: 2026
+  container: "arXiv preprint arXiv:2610.23086"
+url: https://arxiv.org/abs/2610.23086
+tags: [innovation-survey, read-full-text]

@@ -1,0 +1,10 @@
+id: Q-007
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-23
+title: Replicas or batching
+question: When do replicas of a model give more throughput within the latency limit than one instance with batching, and which gives the lower p95 below capacity?
+hypothesis: H-005
+approach: "For each model, run one instance at batch 1, 2, 4 and 8 and replica settings with the same total in flight (processes times batch of 4 and 8) on L40S, then H200. Record throughput and p95 at full load, p95 at one shared request rate, and the GPU busy share of the single instance."
+status: retired
+data_needs: []

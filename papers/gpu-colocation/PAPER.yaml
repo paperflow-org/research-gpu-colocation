@@ -1,5 +1,5 @@
 name: gpu-colocation
-title: "When should small models share one GPU?"
+title: "When do replicas of a small model beat batching on one GPU?"
 schema_version: "1.0"
 language: en
 studies:

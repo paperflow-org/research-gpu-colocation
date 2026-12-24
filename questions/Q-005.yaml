@@ -3,8 +3,8 @@ schema_version: "1.0"
 drafted_by: kun-yu
 drafted_at: 2026-12-23
 title: Load range of the saving
-question: Up to what request load does colocating the three models halve the GPU-hours?
+question: Up to what request load do two replicas of a model on one card halve the GPU-hours?
 hypothesis: H-003
-approach: "Serve the same three request streams with the rule-accepted combinations and with one model per card (batching as far as the latency limit allows), at 10, 20, 35, 50, 65 and 80 percent of each model's solo capacity (the highest request rate it serves alone within the latency limit), on L40S and H200, and compare GPU-hours. Each model's solo GPU busy share at each rate is recorded before the colocated run. The load levels are proposed, not yet agreed."
+approach: "Serve two equal request streams with two replicas on one card and with one instance per card (batching as far as the latency limit allows), at 10, 20, 35, 50, 65 and 80 percent of one instance's solo capacity (the highest request rate it serves alone within the latency limit), for each model on L40S and H200, and compare GPU-hours. The solo GPU busy share at each rate is recorded before the replica run. The load levels are proposed, not yet agreed."
 status: active
 data_needs: []

@@ -1,0 +1,12 @@
+id: S-019
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: article-journal
+  title: "ParvaGPU: Efficient Spatial GPU Sharing for Large-Scale DNN Inference in Cloud Environments"
+  authors: ["Munkyu Lee", "Sihoon Seong", "Minki Kang", "Jihyuk Lee", "Gap-Joo Na", "In-Geol Chun", "Dimitrios Nikolopoulos", "Cheol-Ho Hong"]
+  year: 2024
+  container: "arXiv preprint arXiv:2409.14447"
+url: https://arxiv.org/abs/2409.14447
+tags: [innovation-survey, read-key-passages]

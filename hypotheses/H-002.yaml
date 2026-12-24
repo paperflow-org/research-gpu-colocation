@@ -2,10 +2,13 @@ id: H-002
 schema_version: "1.0"
 drafted_by: kun-yu
 drafted_at: 2026-12-23
-title: "Demand plus the neighbor's kernel duration predicts safe colocation better than any single metric"
-statement: "A rule that uses each model's GPU compute demand and memory bandwidth demand, the neighbor's GPU kernel duration and the MPS thread limit predicts whether an unseen combination meets its latency limit more accurately than a rule that uses any single metric: video memory occupancy, compute demand, bandwidth demand or nvidia-smi GPU-Util."
-prediction: "On combinations not used to fit the thresholds, the multi-factor rule classifies 'meets the limit' against 'misses the limit' more accurately than the best single-metric rule. Refuted if the whole interval of the accuracy difference is at or below zero."
-lifecycle: draft
-basis: []
+title: "One instance's solo profile predicts how many replicas fit a latency limit better than any single metric"
+statement: "For a text-generation, image-generation or speech-recognition model run as N replicas in separate processes on one GPU, a rule built from what a user without administrator rights can measure on one instance (peak video memory, GPU busy time and kernel durations from the PyTorch profiler, slowdown beside calibrated compute-heavy and bandwidth-heavy loads) together with the sharing mode predicts whether the N replicas meet the latency limit more accurately than a rule that uses any single one of these: video memory occupancy, solo GPU busy time, slowdown beside the bandwidth-heavy load, or nvidia-smi GPU-Util. No hardware performance counter is read."
+prediction: "On replica counts, models and cards not used to fit the thresholds, the multi-factor rule classifies 'meets the limit' against 'misses the limit' more accurately than the best single-metric rule. Refuted if the whole interval of the accuracy difference is at or below zero. With three models and two cards the held-out cases are few."
+lifecycle: retired
+basis: [{source: S-016, role: baseline, locator: Abstract, claim: A multi-factor predictor built on hardware counters beats a compute-memory intensity rule on held-out co-executions, quote: "PairSight predicts latency under sharing with 4.3% mean error, against 19.0% for a compute-memory intensity rule"}]
 expects: []
-changes: []
+changes:
+  - {date: 2026-12-23, what: "The cases are now N replicas of one model, not combinations of text, image and ASR models", why: "The study owner said each card runs replicas of one model; different models are not mixed"}
+  - {date: 2026-12-23, what: "Restricted the rule to measurements a user without administrator rights can take; calibrated loads replace memory bandwidth demand", why: "A job on Explorer cannot read hardware counters, so bandwidth demand cannot be measured; asked for by the study owner"}
+superseded_by: H-005

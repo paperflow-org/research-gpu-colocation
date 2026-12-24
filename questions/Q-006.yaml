@@ -6,5 +6,5 @@ title: Thread limit effect
 question: Does the thread limit bring a short-kernel model back within its latency limit, and what does the neighbor lose?
 hypothesis: H-004
 approach: Text model beside an image neighbor at batch 8, MPS with and without a 50 percent limit, on L40S and H200.
-status: active
+status: retired
 data_needs: []

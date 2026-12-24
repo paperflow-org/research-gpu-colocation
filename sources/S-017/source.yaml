@@ -1,0 +1,12 @@
+id: S-017
+schema_version: "1.0"
+type: web
+status: active
+csl:
+  type: webpage
+  title: "asrpack: one speech model on one GPU as one copy, packed copies (MPS) or batching"
+  authors: ["spandanroy"]
+  year: 2026
+url: https://github.com/spandanroy/asrpack
+accessed: 2026-12-23
+tags: [innovation-survey, read-full-text]

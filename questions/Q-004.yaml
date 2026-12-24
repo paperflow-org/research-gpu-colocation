@@ -6,5 +6,6 @@ title: Best predictor
 question: Which rule predicts unseen combinations best?
 hypothesis: H-002
 approach: Fit each rule's thresholds on the pairs, then classify three-model combinations and copies that were not used for fitting.
-status: active
+status: retired
 data_needs: []
+superseded_by: Q-007
