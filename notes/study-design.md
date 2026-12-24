@@ -56,9 +56,9 @@ SM activity and DRAM activity need profiling counters (DCGM). A job on Explorer 
 | Neighbor task size | neighbor batch 1 and 8 | changes how long each neighbor kernel holds the GPU; the duration is what is recorded |
 | Request rate | 20% and 50% of each model's solo capacity, random arrivals | the case of interest is a card one model leaves idle |
 
-Video memory is varied on its own, with idle resident models (H-001).
+Video memory is varied on its own, with idle resident models (H-001). H-003 sweeps the request rate further, from 10% to 80% of solo capacity (Q-005).
 
-Kernel durations are to be read with the PyTorch profiler. That it works in a job without administrator rights is not verified; check it in the first profiling job.
+Kernel durations are read with the PyTorch profiler, which works in a job without administrator rights. Solo pilot numbers are in [solo-profile.md](solo-profile.md).
 
 Not a full cross. Stage 1 profiles each model alone, stage 2 runs the six pairs in three sharing modes on both cards at one request rate and batch 1, stage 3 varies rate and batch on the pairs that changed most, stage 4 runs the held-out triples.
 

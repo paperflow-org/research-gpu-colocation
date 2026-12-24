@@ -1,10 +1,10 @@
 # Research GPU colocation
 
-A study, built with [Paperflow](https://github.com/paperflow-org/paperflow), of how bandwidth and occupancy affect response latency when several small models share one GPU.
+A study, built with [Paperflow](https://github.com/paperflow-org/paperflow), of when several small models should share one GPU that is paid for by time: which resource caps them (compute, memory bandwidth or video memory), how to tell before deploying, and what to recommend.
 
 ## State
 
-Initialized. No hypothesis, data or verdict is recorded yet. The planned workloads are text, image and ASR, on several HPC GPU types including L40S and RTX6000; see [notes/study-design.md](notes/study-design.md).
+Four draft hypotheses in `hypotheses/`, split into six questions in `questions/`. No decision rule is frozen and no data or verdict is recorded yet. The planned workloads are text, image and ASR, on several HPC GPU types including L40S and H200; see [notes/study-design.md](notes/study-design.md).
 
 ```sh
 paperflow validate

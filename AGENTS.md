@@ -1,6 +1,6 @@
 # AGENTS.md
 
-A Paperflow study (`STUDY.yaml`, name `gpu-colocation`) of how bandwidth and occupancy affect response latency when several small models share one GPU. The repository root is the study root; `papers/gpu-colocation/` is the paper that draws on it. `notes/study-design.md` holds the plan that is not yet a study record.
+A Paperflow study (`STUDY.yaml`, name `gpu-colocation`) of when several small models should share one GPU and which resource caps them. The repository root is the study root; `papers/gpu-colocation/` is the paper that draws on it. `notes/study-design.md` holds the plan that is not yet a study record.
 
 ## Rules
 
