@@ -1,0 +1,12 @@
+id: H-001
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-23
+title: Video memory limits how many models fit, not how fast they respond
+statement: "For small models on one GPU, video memory occupancy decides how many models can be loaded and does not by itself slow them down: idle resident models do not raise the p95 latency of an active model."
+prediction: "On the same card with the same request stream, p95 latency with idle resident models stays within 5% of the solo p95, up to the number of models that fits. Refuted if the whole interval of the increase is above 5%. The 5% margin is proposed, not yet agreed."
+lifecycle: draft
+basis: []
+expects: []
+changes: []
+innovation_waiver: {by: kun-yu, date: 2026-12-23, reason: "Run as a confirmation of expected behaviour in our setting, not as a new result: the closest work puts the latency cost of sharing on swapping and memory migration (S-006) and on kernel overlap between active models (S-002), not on resident memory. The survey found no direct measurement of idle residents against solo p95 (I-001); the measurement is still needed to separate video memory from compute in this study."}

@@ -1,0 +1,10 @@
+id: Q-002
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-23
+title: Solo demand
+question: What does each model need when it runs alone?
+hypothesis: H-002
+approach: "Profile the text, image and ASR models alone at batch 1 and 8: peak video memory, GPU busy time and kernel durations per request, host CPU, latency."
+status: active
+data_needs: []

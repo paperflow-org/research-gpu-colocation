@@ -1,0 +1,10 @@
+id: Q-004
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-23
+title: Best predictor
+question: Which rule predicts unseen combinations best?
+hypothesis: H-002
+approach: Fit each rule's thresholds on the pairs, then classify three-model combinations and copies that were not used for fitting.
+status: active
+data_needs: []

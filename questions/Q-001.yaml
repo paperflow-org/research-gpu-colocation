@@ -1,0 +1,10 @@
+id: Q-001
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-23
+title: Idle residents
+question: Do idle resident models slow an active one?
+hypothesis: H-001
+approach: p95 latency of each model alone against its p95 with the other models loaded but idle, on L40S and H200.
+status: active
+data_needs: []

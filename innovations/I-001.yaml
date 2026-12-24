@@ -1,0 +1,14 @@
+id: I-001
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-23
+title: Active-model p95 with idle resident models, measured against solo, with memory occupancy kept separate
+statement: "On the study's three models on L40S and H200, the p95 of an active model with idle resident models loaded is measured against its solo p95, and memory occupancy is recorded beside it, not folded into the latency measure. No source found so far reports this measurement."
+hypothesis: H-001
+type: advance
+status: active
+search:
+  - {where: "OpenAlex", query: "Prism GPU sharing multi-LLM serving memory", date: 2026-12-23, by: kun-yu, result: "6 hits; Prism (2025, S-006) is the closest; WarmServe and RackRelay (2026) not read"}
+  - {where: "OpenAlex", query: "GPU colocation multiple small models inference idle memory latency", date: 2026-12-23, by: kun-yu, result: "6 hits; none measures an active model's latency beside idle residents; Valve (2026) and gKSM (2026) not read"}
+  - {where: "Web search", query: "idle resident model GPU memory does not affect latency of active model colocation multi-model inference serving interference measurement", date: 2026-12-23, by: kun-yu, result: "no direct measurement found; closest Roomie (S-002) and NVIDIA Dynamo GPU sharing docs (S-012, S-013)"}
+prior_work: [{source: S-006, done: Treats GPU memory as the bottleneck of multi-LLM serving and reclaims memory from idle models by ballooning; reports TTFT and TPOT SLO attainment and up to 2x cost reduction on up to 32 H100. It says tail latency is governed by memory stalls such as page faults and PCIe migrations., difference: "Its latency effects come from swapping and memory migration, not from idle models that stay resident. It does not measure an active model's p95 against its solo p95 with idle residents and no swapping."}, {source: S-002, done: "Reports that colocation latency depends on the temporal overlap of kernels rather than aggregate profiles; when combined demand stays within capacity, each model runs at roughly its isolated latency (Figure 1a, key passages read).", difference: "Varies kernel overlap of active models, not idle residents at a fixed request stream; reports no p95 ratio against solo for idle residents."}, {source: S-005, done: "Under MPS, the latency of colocated active DNN inference rose from 0.83 to 34.98 percent as co-located workloads went from 2 to 5, with batch sizes 1 to 32.", difference: "All co-located workloads are active; it varies the number of active neighbours, not idle residents, and does not separate memory occupancy."}]

@@ -1,0 +1,12 @@
+id: H-004
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-23
+title: A per-client thread limit protects a short-kernel model from a long-kernel neighbor
+statement: "Under NVIDIA MPS, a model built from short GPU kernels that misses its latency limit beside a neighbor running long kernels meets the limit when each client is limited to half of the GPU cores (CUDA_MPS_ACTIVE_THREAD_PERCENTAGE=50)."
+prediction: "For the text model beside the image model at batch 8, p95 latency is above 1.5 times the solo p95 without the thread limit and at most 1.5 times with it. Refuted if the whole interval with the limit is above 1.5. The probe with synthetic loads was seen before this was written."
+lifecycle: draft
+basis: []
+expects: []
+changes: []
+innovation_waiver: {by: kun-yu, date: 2026-12-23, reason: "Run as a check of a known mechanism on our model pair and cards, not as a new result: partitioning SMs to protect a latency-critical job is reported (S-001) and the MPS thread percentage is documented as a ceiling on a model's share (S-012). Direct evidence for the thread limit as the remedy is weak (a contradicted user report, S-015; a limit can also slow a kernel, S-003), and the pairing of the text and image models on L40S and H200 has not been found (I-004)."}

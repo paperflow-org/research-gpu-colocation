@@ -1,0 +1,11 @@
+id: H-002
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-23
+title: "Demand plus the neighbor's kernel duration predicts safe colocation better than any single metric"
+statement: "A rule that uses each model's GPU compute demand and memory bandwidth demand, the neighbor's GPU kernel duration and the MPS thread limit predicts whether an unseen combination meets its latency limit more accurately than a rule that uses any single metric: video memory occupancy, compute demand, bandwidth demand or nvidia-smi GPU-Util."
+prediction: "On combinations not used to fit the thresholds, the multi-factor rule classifies 'meets the limit' against 'misses the limit' more accurately than the best single-metric rule. Refuted if the whole interval of the accuracy difference is at or below zero."
+lifecycle: draft
+basis: []
+expects: []
+changes: []

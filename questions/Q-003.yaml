@@ -1,0 +1,10 @@
+id: Q-003
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-23
+title: Sensitivity to neighbors
+question: How much does each model slow down beside each kind of neighbor?
+hypothesis: H-002
+approach: Every pair of models, under time slicing, MPS and MPS with a thread limit, at two request rates and neighbor batch 1 and 8; calibrated synthetic loads stand in for counters that cannot be read.
+status: active
+data_needs: []
