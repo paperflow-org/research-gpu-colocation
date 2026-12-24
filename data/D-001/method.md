@@ -1,7 +1,9 @@
 # D-001 Collection protocol
 
-Not collected yet. Collection starts only after the decision rule of H-006 is frozen; the pilot runs in `notes/` are not part of this dataset.
+Collection starts only after the decision rule of H-006 is frozen (commit `815d9c9`, 2026-12-24); the pilot runs in `notes/` are not part of this dataset.
 
 One run is one Slurm job on Explorer holding every setting of one model on one card (L40S or H200) under NVIDIA MPS. Each setting (processes x batch) finishes the same 256 samples, shared equally by its processes, all waiting at the start. Five runs per model and card, the setting order shuffled with the repeat number as seed. Settings, latency limit and analysis are in the rule [replica-gain](../../rules/replica-gain.yaml); models and requests are in [notes/study-design.md](../../notes/study-design.md).
 
-The collection script grows out of `tools/hpc/replicas/total.sbatch`, which does not yet repeat, shuffle, run settings `1x2` and `2x2`, or take the card as a parameter.
+Scripts: [tools/hpc/replicas/total.sbatch](../../tools/hpc/replicas/total.sbatch) is one run; [drive.sbatch](../../tools/hpc/replicas/drive.sbatch) submits the 30 runs within the limits of the `sharing` partition. Each run records its job, node, GPU, driver, package versions, setting order, commit and script hashes in `run.txt`, one line per setting in `results.txt`, every latency in the `r*.json` of its setting, and ends with a `done` file that names the settings that failed.
+
+A run that ends without `done` is run again. A failed setting is read in `failed.txt`: a lack of resources counts against the setting (rule `replica-gain`), a failure of the cluster means the whole run is repeated. Either is recorded in `runs.csv`. Runs under `out/smoke` check the script and are never study data.
