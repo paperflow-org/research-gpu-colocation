@@ -1,5 +1,5 @@
 name: gpu-colocation
-title: Response latency of small models that share one GPU
+title: "When should small models share one GPU?"
 schema_version: "1.0"
 language: en
 studies:
