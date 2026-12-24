@@ -1,0 +1,12 @@
+id: S-003
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: article-journal
+  title: "Understanding GPU Resource Interference One Level Deeper"
+  authors: ["Paul Elvinger"]
+  year: 2025
+  container: "arXiv preprint arXiv:2501.16909 (DOI 10.1145/3772052.3772270)"
+url: https://arxiv.org/abs/2501.16909
+tags: [innovation-survey, read-key-passages]

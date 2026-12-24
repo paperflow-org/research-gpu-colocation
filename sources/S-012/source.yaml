@@ -1,0 +1,11 @@
+id: S-012
+schema_version: "1.0"
+type: web
+status: active
+csl:
+  type: webpage
+  title: "GPU sharing (NVIDIA Dynamo documentation, overview)"
+  container: "NVIDIA Dynamo documentation"
+url: https://docs.nvidia.com/dynamo/dev/gpu-sharing/overview
+accessed: 2026-12-23
+tags: [innovation-survey, read-key-passages, vendor-doc]

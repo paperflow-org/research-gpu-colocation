@@ -1,0 +1,11 @@
+id: S-010
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: paper-conference
+  title: "GSLICE: controlled spatial sharing of GPUs for a scalable inference platform"
+  year: 2020
+  container: "SoCC 2020, DOI 10.1145/3419111.3421284"
+url: https://doi.org/10.1145/3419111.3421284
+tags: [innovation-survey, not-read, publisher-403]

@@ -1,0 +1,12 @@
+id: S-004
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: paper-conference
+  title: "USHER: Holistic Interference Avoidance for Resource Optimized ML Inference"
+  authors: ["Sudipta Saha Shubha", "Haiying Shen", "Anand Iyer"]
+  year: 2024
+  container: "18th USENIX Symposium on Operating Systems Design and Implementation (OSDI 2024)"
+url: https://www.usenix.org/conference/osdi24/presentation/shubha
+tags: [innovation-survey, read-key-passages]

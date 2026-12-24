@@ -1,0 +1,11 @@
+id: S-006
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: article-journal
+  title: "Prism: Cost-Efficient Multi-LLM Serving via GPU Memory Ballooning"
+  year: 2025
+  container: "arXiv preprint arXiv:2505.04021"
+url: https://arxiv.org/abs/2505.04021
+tags: [innovation-survey, read-key-passages]

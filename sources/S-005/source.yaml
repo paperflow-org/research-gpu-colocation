@@ -1,0 +1,11 @@
+id: S-005
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: article-journal
+  title: "iGniter: Interference-Aware GPU Resource Provisioning for Predictable DNN Inference in the Cloud"
+  year: 2022
+  container: "IEEE Transactions on Parallel and Distributed Systems, DOI 10.1109/tpds.2022.3232715; arXiv:2211.01713"
+url: https://arxiv.org/abs/2211.01713
+tags: [innovation-survey, read-key-passages]

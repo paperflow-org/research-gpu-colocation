@@ -1,0 +1,11 @@
+id: S-011
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: article-journal
+  title: "MuxFlow: Efficient and Safe GPU Sharing in Large-Scale Production Deep Learning Clusters"
+  year: 2023
+  container: "arXiv preprint arXiv:2303.13803"
+url: https://arxiv.org/abs/2303.13803
+tags: [innovation-survey, abstract-only]

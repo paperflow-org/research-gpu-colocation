@@ -1,0 +1,11 @@
+id: S-009
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: paper-conference
+  title: "Orion: Interference-aware, Fine-grained GPU Sharing for ML Applications"
+  year: 2024
+  container: "EuroSys 2024, DOI 10.1145/3627703.3629578"
+url: https://doi.org/10.1145/3627703.3629578
+tags: [innovation-survey, abstract-only, publisher-403]

@@ -1,0 +1,12 @@
+id: S-007
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: article-journal
+  title: "LithOS: An Operating System for Efficient Machine Learning on GPUs"
+  authors: ["Patrick H. Coppock", "Brian Zhang", "Eliot H. Solomon", "Vasilis Kypriotis"]
+  year: 2025
+  container: "arXiv preprint arXiv:2504.15465"
+url: https://arxiv.org/abs/2504.15465
+tags: [innovation-survey, read-key-passages]

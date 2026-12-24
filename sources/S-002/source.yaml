@@ -1,0 +1,12 @@
+id: S-002
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: article-journal
+  title: "Roomie: Interference-Aware Colocation for Efficient Model Serving"
+  authors: ["Youssouph Faye", "Francescomaria Faticanti", "Shubham Jain", "Francesco Bronzino"]
+  year: 2026
+  container: "arXiv preprint arXiv:2607.16784"
+url: https://arxiv.org/abs/2607.16784
+tags: [innovation-survey, read-key-passages]

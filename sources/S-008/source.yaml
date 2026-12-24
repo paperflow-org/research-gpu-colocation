@@ -1,0 +1,12 @@
+id: S-008
+schema_version: "1.0"
+type: paper
+status: active
+csl:
+  type: article-journal
+  title: "Tally: Non-Intrusive Performance Isolation for Concurrent Deep Learning Workloads"
+  authors: ["Wei Zhao et al."]
+  year: 2025
+  container: "ASPLOS 2025, DOI 10.1145/3669940.3707282; arXiv:2410.07381"
+url: https://arxiv.org/abs/2410.07381
+tags: [innovation-survey, read-key-passages]

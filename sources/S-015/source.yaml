@@ -1,0 +1,11 @@
+id: S-015
+schema_version: "1.0"
+type: web
+status: active
+csl:
+  type: webpage
+  title: "MPS vs no MPS: drastic increase in kernel latency (NVIDIA developer forum thread)"
+  container: "NVIDIA Developer Forums"
+url: https://forums.developer.nvidia.com/t/mps-vs-no-mps-drastic-increase-in-kernel-latency/336175
+accessed: 2026-12-23
+tags: [innovation-survey, read-key-passages, anecdote]

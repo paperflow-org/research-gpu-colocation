@@ -1,0 +1,11 @@
+id: S-014
+schema_version: "1.0"
+type: web
+status: active
+csl:
+  type: webpage
+  title: "NVIDIA Multi-Process Service documentation"
+  container: "NVIDIA documentation"
+url: https://docs.nvidia.com/deploy/mps/index.html
+accessed: 2026-12-23
+tags: [innovation-survey, overview-only, vendor-doc]
