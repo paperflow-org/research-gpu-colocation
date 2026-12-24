@@ -1,10 +1,12 @@
 # Research GPU colocation
 
-A study, built with [Paperflow](https://github.com/paperflow-org/paperflow), of when several small models should share one GPU that is paid for by time: which resource caps them (compute, memory bandwidth or video memory), how to tell before deploying, and what to recommend.
+A study, built with [Paperflow](https://github.com/paperflow-org/paperflow), of when several processes of one small model beat one process with batching on a GPU that is paid for by time: which resource decides it (compute, memory bandwidth or video memory), how to tell before deploying, and what to recommend.
+
+**Status: closed on 2026-12-24.** The results are not put forward as new findings. See [notes/conclusion.md](notes/conclusion.md).
 
 ## State
 
-Four draft hypotheses in `hypotheses/`, split into six questions in `questions/`. No decision rule is frozen and no data or verdict is recorded yet. The planned workloads are text, image and ASR, on several HPC GPU types including L40S and H200; see [notes/study-design.md](notes/study-design.md).
+No decision rule was frozen and no hypothesis has a verdict: H-002, H-004 and H-005 are retired, H-001 and H-003 stay drafts that were not run. The data are pilot runs on L40S (and one-model profiles on L40S and H200), recorded in [notes/](notes/).
 
 ```sh
 paperflow validate

@@ -1,4 +1,4 @@
 schema_version: "1.0"
-main_claim: "Working claim, not yet tested: whether small models should share one GPU can be decided from what each needs alone, and no single utilization figure is enough."
+main_claim: "Not pursued: the study closed on 2026-12-24 without a tested claim (notes/conclusion.md)."
 selected: []
 excluded: []

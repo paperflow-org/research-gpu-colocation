@@ -1,36 +1,37 @@
 # Study design notes
 
+The study closed on 2026-12-24; see [conclusion.md](conclusion.md). What follows is the design as it stood then.
+
 Working notes. The hypotheses are drafts in `hypotheses/` and their questions are in `questions/`; no decision rule is frozen, so anything here can still change.
 
 ## Goal
 
-A GPU is paid for by time. One small model alone often leaves most of it idle. The study should answer:
+A GPU is paid for by time. One small model alone often leaves most of it idle. There are two ways to fill it with one model: batching in one process, which loads the weights once, or several processes (replicas), each loading them again. The main question is when replicas beat batching. Different models are not mixed on a card. The study should answer:
 
-1. Which resource caps the number of models that can run at once: compute, memory bandwidth or video memory?
-2. How can someone tell, before deploying, whether to run several models on one card?
-3. What recommendation follows: colocate or not, which models, how many, on which GPU?
+1. When do replicas serve more requests within the latency limit than one instance with batching?
+2. Can that be told before deploying, from one measurement of one instance?
+3. Which resource decides it (compute, memory bandwidth, video memory or host CPU), and what should be run on which GPU?
 
 The measure of value is the number of GPU-hours needed to serve a given set of request streams within a latency limit.
 
 ## Candidate limits
 
-For each model `i`, measured alone at its own request rate:
+For N replicas, from one instance measured alone:
 
-| Resource | Demand of a combination | Kind of limit |
+| Resource | Demand of N replicas | Kind of limit |
 | --- | --- | --- |
-| Video memory | sum of peak memory, including the per-process overhead, over card capacity | hard: the models load or they do not |
-| Compute | sum of GPU busy seconds per second of wall time | soft: latency rises before it reaches 100% |
-| Memory bandwidth | sum of bytes per second over the card's measured peak | soft |
-| Host CPU | sum of CPU cores busy (image decoding, audio features) over cores allocated | to be ruled out, so it is not mistaken for a GPU limit |
+| Video memory | N times the peak memory of one process, its overhead included, over card capacity | hard: the replicas load or they do not |
+| Compute | N times the GPU busy seconds per second of one stream | soft: latency rises before it reaches 100% |
+| Memory bandwidth | not measurable without counters; each model's slowdown beside a calibrated bandwidth-heavy load stands in | soft |
+| Host CPU | N times the CPU cores one replica keeps busy, over cores allocated | to be ruled out, so it is not mistaken for a GPU limit |
 
 The working idea is that the largest of these ratios is the one that binds.
 
 ## Proposed decision procedure (to be tested, not a result)
 
-1. Profile each model alone: peak video memory, GPU busy time per request, memory traffic, host CPU, p95 latency.
-2. Reject the combination if the memory sum does not fit.
-3. Compare the compute and bandwidth sums with thresholds fitted on a training set of combinations.
-4. Accept, and name the resource with the least headroom; otherwise recommend fewer models or another card.
+1. Profile one instance at each batch size and keep the best one within the latency limit.
+2. Read its GPU busy share from the PyTorch profiler.
+3. A high share: batch, do not add processes. A low share: add processes under MPS, as many as fit in video memory (H-005 holds the proposed bounds).
 
 ## Metrics that mislead
 
@@ -42,25 +43,29 @@ SM activity and DRAM activity need profiling counters (DCGM). A job on Explorer 
 
 ## Setups to compare
 
-- One model per card, with batching as far as the latency limit allows.
-- Several models taking turns (default time slicing).
-- Several models at once (NVIDIA MPS). A job can start MPS on L40S and H200. The probe suggests comparing it with and without a per-client thread limit.
+- One instance per card, with batching as far as the latency limit allows. This is the baseline replicas have to beat: one instance loads the weights once, N replicas load them N times.
+- Replicas taking turns (default time slicing).
+- Replicas at once (NVIDIA MPS), with and without a per-client thread limit of 100/N.
 
 ## Factors
 
 | Factor | Levels | Why |
 | --- | --- | --- |
 | GPU | L40S, H200 | the probe saw the thread limit act differently on the two |
-| Sharing mode | time slicing, MPS, MPS with a thread limit (50% for two clients, 33% for three) | the sharing mode changed the probe results most |
-| Combination | each pair of the three models, including two copies of one; then triples | pairs fit the rules, triples test them |
-| Neighbor task size | neighbor batch 1 and 8 | changes how long each neighbor kernel holds the GPU; the duration is what is recorded |
-| Request rate | 20% and 50% of each model's solo capacity, random arrivals | the case of interest is a card one model leaves idle |
+| Sharing mode | time slicing, MPS, MPS with a thread limit of 100/N | the sharing mode changed the probe results most |
+| Processes N and batch B | N x B = 4 and 8 split as (1,8), (2,4), (4,2), (8,1) and (1,4), (4,1) | the same total in flight, split two ways |
+| Batch size of the single instance | 1, 2, 4, 8 | the best one within the limit is the baseline |
+| Request rate | one rate for the whole card, split over the processes, random arrivals; a process takes what has arrived, up to its batch | below capacity, replicas need not wait for a batch |
 
 Video memory is varied on its own, with idle resident models (H-001). H-003 sweeps the request rate further, from 10% to 80% of solo capacity (Q-005).
 
 Kernel durations are read with the PyTorch profiler, which works in a job without administrator rights. Solo pilot numbers are in [solo-profile.md](solo-profile.md).
 
-Not a full cross. Stage 1 profiles each model alone, stage 2 runs the six pairs in three sharing modes on both cards at one request rate and batch 1, stage 3 varies rate and batch on the pairs that changed most, stage 4 runs the held-out triples.
+Throughput is measured on a fixed sample count, set by the study owner on 2026-12-24: every setting processes the same 256 samples, shared equally by its processes, and the figure is 256 over the time of the slowest process, with model loading timed beside it (`tools/hpc/replicas/total.sbatch`, one job per model so its settings share a node). The samples repeat one text prompt, four image prompts and eight audio clips.
+
+Not a full cross. Stage 1 profiles one instance of each model at batch 1 to 8, stage 2 runs replicas at batch 1 in three sharing modes and the splits above under MPS, stage 3 varies the request rate where stage 2 changed most, stage 4 runs the held-out settings and the H200. The stage 2 pilot on L40S is in `tools/hpc/replicas/`.
+
+The proposed latency limit matters here: at batch 8 the image model takes 2.95 s on L40S against 0.51 s at batch 1, so a limit of 1.5 times the solo p95 leaves it almost no room to batch.
 
 ## Models and requests
 
