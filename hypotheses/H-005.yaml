@@ -13,3 +13,4 @@ expects: []
 changes:
   - {date: 2026-12-24, what: "Retired when the study closed, without a frozen rule or a verdict", why: "The study owner closed the study: batching against several processes is already reported and the pilot found no case that departs from it (notes/conclusion.md)"}
   - {date: 2026-12-24, what: "Noted that a replica pilot was run and seen after the statement and prediction were written; neither was changed", why: "The text of the prediction says no replica run had been measured, which was true when it was written"}
+superseded_by: H-006

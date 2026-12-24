@@ -1,0 +1,35 @@
+name: replica-gain
+schema_version: "1.0"
+version: 1
+params:
+  cards: [l40s, h200]
+  models: [text, image, asr]
+  settings: ["1x1", "1x2", "1x4", "1x8", "1x16", "1x32", "2x1", "2x2", "2x4", "2x8", "2x16", "4x1", "4x2", "8x1"]  # processes x batch
+  samples_per_setting: 256
+  repeats: 5
+  latency_factor: 1.5
+  idle_share_max: 0.6
+  busy_share_min: 0.9
+  idle_gain_min: 1.2
+  busy_gain_max: 1.05
+  confidence: 0.95
+  t_quantile: 2.776  # two-sided 95%, 4 degrees of freedom
+definitions:
+  run: "One repeat of one model on one card: one Slurm job holding every setting under NVIDIA MPS, in an order shuffled with the repeat number as seed. Models as pinned in notes/study-design.md."
+  data_used: "Only runs started after the decision rule of H-006 was frozen. A job that fails for a reason of the cluster is run again and the failure is recorded."
+  throughput: "256 over the seconds of the slowest process; all samples are waiting at the start and model loading is not counted."
+  latency: "p95 of the request or batch latencies of a setting, pooled over its five runs."
+  within_limit: "A setting is within the limit when its latency is at most 1.5 times that of 1x1 on the same model and card. A setting that fails to load or to finish in any run for lack of resources is not within the limit."
+  best_single: "The setting with one process within the limit that has the highest mean throughput over the runs."
+  best_multi: "The setting with two or more processes within the limit that has the highest mean throughput over the runs."
+  s: "Median over the runs of the GPU busy share of best_single: kernel and copy time of one profiled batch over the median latency of its batches."
+  G: "Per run, the throughput of best_multi over that of best_single; the estimate is the geometric mean over the runs. G and both ends of its interval are 0 when no setting with several processes is within the limit."
+  interval: "exp(mean(log G) -/+ t_quantile * sd(log G) / sqrt(repeats)), sd with repeats - 1 degrees of freedom."
+  kind: "idle when s <= 0.6, busy when s >= 0.9, not_predicted otherwise."
+  outcome: "idle case: holds when g_low >= 1.2, refutes when g_high < 1.2. busy case: holds when g_high <= 1.05, refutes when g_low > 1.05. A predicted case that does neither is undecided."
+  P-001: "Key model, gpu. Columns: limit_s, batch (of best_single), s, kind, multi (best_multi as processes x batch, or none), g, g_low, g_high, outcome."
+  P-002: "Key scope (one row, all). Columns: idle_cases_holding, busy_cases_holding, refuting_cases, undecided_cases."
+changes:
+  - version: 1
+    date: 2026-12-24
+    what: "Created for H-006, before its data is collected"

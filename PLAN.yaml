@@ -9,3 +9,6 @@ assignments:
   - {hypothesis: H-004, stage: rule, assignee: kun-yu}
   - {hypothesis: H-005, stage: questions, assignee: kun-yu}
   - {hypothesis: H-005, stage: rule, assignee: kun-yu}
+  - {hypothesis: H-006, stage: questions, assignee: kun-yu}
+  - {hypothesis: H-006, stage: rule, assignee: kun-yu}
+  - {hypothesis: H-006, stage: data, assignee: kun-yu}

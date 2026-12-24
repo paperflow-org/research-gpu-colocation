@@ -1,0 +1,10 @@
+id: Q-008
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-24
+title: Replicas or batching, measured again
+question: For each model and card, how much more throughput within the latency limit does the best setting with several processes give than the best single batched instance, and how busy is the GPU under that single instance?
+hypothesis: H-006
+approach: Every setting (one process at batch 1, several processes, one batched process, several batched processes) finishes the same 256 samples under MPS; five repeats per model and card, one job each, setting order shuffled; L40S and H200.
+status: active
+data_needs: [D-001]

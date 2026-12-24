@@ -1,6 +1,6 @@
 # Study design notes
 
-The study closed on 2026-12-24; see [conclusion.md](conclusion.md). What follows is the design as it stood then.
+The study closed on 2026-12-24 (see [conclusion.md](conclusion.md)) and reopened the same day as a demonstration study. For H-006 the settings, the latency limit and the analysis are those of the rule [replica-gain](../rules/replica-gain.yaml), which takes precedence over what follows.
 
 Working notes. The hypotheses are drafts in `hypotheses/` and their questions are in `questions/`; no decision rule is frozen, so anything here can still change.
 

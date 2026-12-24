@@ -2,11 +2,11 @@
 
 A study, built with [Paperflow](https://github.com/paperflow-org/paperflow), of when several processes of one small model beat one process with batching on a GPU that is paid for by time: which resource decides it (compute, memory bandwidth or video memory), how to tell before deploying, and what to recommend.
 
-**Status: closed on 2026-12-24.** The results are not put forward as new findings. See [notes/conclusion.md](notes/conclusion.md).
+**Status: reopened on 2026-12-24 as a demonstration study.** It collects its own data on a question that others have already studied, and its results are not put forward as new findings. The earlier close is recorded in [notes/conclusion.md](notes/conclusion.md).
 
 ## State
 
-No decision rule was frozen and no hypothesis has a verdict: H-002, H-004 and H-005 are retired, H-001 and H-003 stay drafts that were not run. The data are pilot runs on L40S (and one-model profiles on L40S and H200), recorded in [notes/](notes/).
+H-006 takes over the prediction of H-005 ([rule](rules/replica-gain.yaml)). Its decision rule was frozen on 2026-12-24, before its data was collected. No hypothesis has a verdict: H-002, H-004 and H-005 are retired, H-001 and H-003 stay drafts that were not run. The data so far are pilot runs on L40S (and one-model profiles on L40S and H200), recorded in [notes/](notes/).
 
 ```sh
 paperflow validate

@@ -1,0 +1,32 @@
+id: H-006
+schema_version: "1.0"
+drafted_by: kun-yu
+drafted_at: 2026-12-24
+title: Replicas beat batching only where one batched instance leaves the GPU idle (demonstration run)
+statement: "For small text-generation, image-generation and speech-recognition models on one GPU, running a model as several processes, each batching, sustains more requests within the latency limit than one instance with batching only where that one instance, at its best batch size within the limit, leaves the GPU idle for much of the time, and this can be read from the one instance before any replica is run."
+prediction: "Let s be the GPU busy share of the best single instance and G the throughput of the best setting with two or more processes under MPS over that of that instance, both within the latency limit and as defined in the rule replica-gain. Where s is at most 0.6, G is at least 1.2; where s is at least 0.9, G is at most 1.05. Between 0.6 and 0.9 nothing is predicted. Each case is one model on one card, L40S and H200. Supported if the whole 95% interval of G is on the predicted side in every predicted case and there is at least one predicted case of each kind; refuted if the whole interval is on the other side in any predicted case; otherwise the data cannot decide. The bounds, margins and latency limit are those of H-005, unchanged. Seen before this was written: one-instance profiles on L40S and H200 at batch 1 and 8, and on L40S a replica pilot and a 256-sample pilot with one run per setting (notes/). On those L40S pilot numbers, speech recognition would refute the prediction (s 0.55 at batch 4 and no setting with several processes within the limit), while two cases sit at a boundary: text has s 0.903 against 0.9, and speech recognition at batch 8, where s is 0.70, misses the limit by 3%. No setting with several processes has been run on H200."
+lifecycle: registered
+registered_at: 2026-12-24
+basis: [{source: S-019, role: baseline, locator: "Profiler experiments, Figures 3 and 4", claim: "With vision models under MIG and MPS, more processes raise latency for little throughput once the instance is highly utilized", quote: "when an MIG instance allocated to workloads is already highly utilized, efforts to increase throughput by increasing batch size or process count result in a disproportionately large increase in latency"}, {source: S-017, role: counterexample, locator: "README, What it shows", claim: "For Whisper on one card, one batched copy did more work than eight copies under MPS", quote: "Batching one copy beat packing 8 copies, even with NVIDIA MPS"}]
+expects: [P-001, P-002]
+decision_rule:
+  version: 1
+  frozen_at: 2026-12-24
+  frozen_sha256: 000b2cd940497e0f2a7fcb310e37e9f89ac04e3b851c3a2321a365ab11908abe
+  frozen_by: kun-yu
+  frozen_version: 1
+  questions: [Q-008]
+  tests:
+    - {id: T1, question: Q-008, product: P-002, where: {scope: all}, field: refuting_cases, op: "==", value: 0}
+    - {id: T2, question: Q-008, product: P-002, where: {scope: all}, field: undecided_cases, op: "==", value: 0}
+    - {id: T3, question: Q-008, product: P-002, where: {scope: all}, field: idle_cases_holding, op: ">=", value: 1}
+    - {id: T4, question: Q-008, product: P-002, where: {scope: all}, field: busy_cases_holding, op: ">=", value: 1}
+    - {id: T5, question: Q-008, product: P-002, where: {scope: all}, field: refuting_cases, op: ">=", value: 1}
+  support_if: {all: [T1, T2, T3, T4]}
+  refute_if: {any: [T5]}
+changes:
+  - {date: 2026-12-24, what: "Created from H-005 when the study was reopened; statement, bounds and latency limit unchanged; G, the choice of settings, the repeats and the interval defined in replica-gain", why: "H-005 is retired and its ID is not reused; its wording left G undefined with no setting within the limit and did not fix repeats or an interval"}
+innovation_waiver:
+  by: kun-yu
+  date: 2026-12-24
+  reason: "Run as a demonstration study that collects its own data, not as a new result: batching against several processes on one GPU is already reported (S-017, S-018, S-019). Decided by the study owner on 2026-12-24."

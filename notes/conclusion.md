@@ -1,5 +1,7 @@
 # Conclusion (study closed 2026-12-24)
 
+Reopened the same day by the study owner as a demonstration study with its own data (H-006). This page records the state at the close, on pilot numbers.
+
 The study owner closed the study. Its results are not put forward as new findings: batching against several processes on one GPU is already reported, and the pilot found no case that departs from it.
 
 ## Question
