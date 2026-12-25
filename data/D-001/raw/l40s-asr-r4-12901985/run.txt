@@ -1,0 +1,8 @@
+job 12901985 node d4051 card l40s model asr repeat 4 samples 256 cpus 16
+started 2026-12-24T23:59:30-05:00 commit fc30461
+order 2x8 4x2 1x32 2x4 8x1 2x16 1x1 4x1 1x4 2x2 2x1 1x2 1x16 1x8
+NVIDIA L40S, 570.86.15, 46068 MiB, 1 MiB
+python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0
+6cac3e6965e4ac8796019220c4994689a0d5a8c1072324136f60249420cb35cd  total.sbatch
+ba97858cc34319e3aa7fad57735a749a9abe25e0b119e2792b371a52297e1ef3  worker.py
+800436b9fba6951e8ca736b167cd337c6e5e042d3baed28b14037b487145cfef  summarize.py

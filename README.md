@@ -6,7 +6,7 @@ A study, built with [Paperflow](https://github.com/paperflow-org/paperflow), of 
 
 ## State
 
-H-006 takes over the prediction of H-005 ([rule](rules/replica-gain.yaml)). Its decision rule was frozen on 2026-12-24, before its data was collected. No hypothesis has a verdict: H-002, H-004 and H-005 are retired, H-001 and H-003 stay drafts that were not run. The data so far are pilot runs on L40S (and one-model profiles on L40S and H200), recorded in [notes/](notes/).
+H-006 takes over the prediction of H-005 ([rule](rules/replica-gain.yaml)). Its decision rule was frozen on 2026-12-24, before its data was collected; 29 of its 30 runs are in [data/D-001](data/D-001/method.md) and none has been analysed. No hypothesis has a verdict: H-002, H-004 and H-005 are retired, H-001 and H-003 stay drafts that were not run. The data so far are pilot runs on L40S (and one-model profiles on L40S and H200), recorded in [notes/](notes/).
 
 ```sh
 paperflow validate

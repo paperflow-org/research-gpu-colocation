@@ -1,0 +1,8 @@
+job 12897532 node d4077 card h200 model image repeat 3 samples 256 cpus 16
+started 2026-12-24T21:10:50-05:00 commit fc30461
+order 4x1 4x2 2x1 2x16 8x1 1x1 1x16 1x2 2x2 1x32 1x4 2x4 2x8 1x8
+NVIDIA H200 NVL, 595.58.03, 143771 MiB, 0 MiB
+python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0
+6cac3e6965e4ac8796019220c4994689a0d5a8c1072324136f60249420cb35cd  total.sbatch
+ba97858cc34319e3aa7fad57735a749a9abe25e0b119e2792b371a52297e1ef3  worker.py
+800436b9fba6951e8ca736b167cd337c6e5e042d3baed28b14037b487145cfef  summarize.py

@@ -6,9 +6,11 @@ derived_from: []
 method:
   protocol: method.md
   cites: []
+  collect: "tools/hpc/replicas/drive.sbatch and total.sbatch on Explorer"
 runs: runs.csv
 raw:
   storage: git
   readonly: true
 manifest: manifest.json
 tables: []
+derive: {rules: ["replica-gain@1"], command: "python3 tools/analysis/replica_gain.py"}
