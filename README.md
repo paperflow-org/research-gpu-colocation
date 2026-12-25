@@ -13,6 +13,10 @@ paperflow validate
 paperflow paper validate papers/gpu-colocation
 ```
 
+## Site
+
+`Dockerfile` builds a static site of the study with Paperflow Viewer, served by nginx: `docker build -t study-site . && docker run --rm -p 8080:80 study-site`. The default viewer image exists only on the deployment machine; elsewhere pass `--build-arg VIEWER_IMAGE=<a Paperflow Viewer image>`. The build copies the working tree (except what `.dockerignore` lists), so build from a committed state.
+
 ## License
 
 Copyright 2026 NEU DataSpark. This work is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). Third-party files under `sources/` keep their own licenses, listed in each `source.yaml`.
