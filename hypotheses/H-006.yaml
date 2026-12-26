@@ -30,3 +30,9 @@ innovation_waiver:
   by: kun-yu
   date: 2026-12-24
   reason: "Run as a demonstration study that collects its own data, not as a new result: batching against several processes on one GPU is already reported (S-017, S-018, S-019). Decided by the study owner on 2026-12-24."
+verdict:
+  status: refuted
+  judged_by: kun-yu
+  judged_at: 2026-12-25
+  evidence: [P-001, P-002]
+  reasons: "refute_if holds (T5): speech recognition is an idle case on both L40S (s 0.55) and H200 (s 0.49), and no setting with several processes is within the latency limit, so G is 0. T1 and T3 fail, T2 and T4 hold: three busy cases hold and none is undecided. This does not show that replicas beat batching, since the estimate of G is below 1 in all six cases. It depends on the latency limit of 1.5: recomputed after the data, speech recognition leaves the idle band at 1.75 or more on L40S and at 2.0 or more on H200. The text case on H200 (s 0.601) is just above the idle bound. The analysis script was written after the freeze and after a few single-run throughput lines had been seen, and one H200 speech run used a different H200 variant."

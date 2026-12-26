@@ -8,9 +8,27 @@ method:
   cites: []
   collect: "tools/hpc/replicas/drive.sbatch and total.sbatch on Explorer"
 runs: runs.csv
+collected_by: kun-yu
+collected_at: 2026-12-25
 raw:
   storage: git
   readonly: true
 manifest: manifest.json
-tables: []
+tables:
+  - name: settings
+    file: derived/settings.csv
+    key: [card, model, repeat, processes, batch]
+    columns:
+      - {name: card, type: string, role: key}
+      - {name: model, type: string, role: key}
+      - {name: repeat, type: int, role: key}
+      - {name: job, type: int, role: label}
+      - {name: node, type: string, role: label}
+      - {name: driver, type: string, role: label}
+      - {name: processes, type: int, role: key}
+      - {name: batch, type: int, role: key}
+      - {name: items_per_s, type: float, role: measure}
+      - {name: p95_s, type: float, role: measure}
+      - {name: gpu_busy_share, type: float, role: measure}
+      - {name: failed, type: bool, role: label}
 derive: {rules: ["replica-gain@1"], command: "python3 tools/analysis/replica_gain.py"}

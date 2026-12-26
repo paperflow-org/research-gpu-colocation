@@ -1,0 +1,97 @@
+{
+  "id": "P-002",
+  "schema_version": "1.0",
+  "kind": "stat",
+  "title": "Cases holding, refuting and undecided",
+  "question": "How many predicted cases hold, refute the prediction or leave it undecided?",
+  "answers": [
+    "Q-008"
+  ],
+  "tests": [
+    "H-006"
+  ],
+  "inputs": [
+    {
+      "ref": "D-001",
+      "sha256": "77a537edf129474127a40315a5b733611a94ca2d387ee0054265255e887e6371"
+    }
+  ],
+  "rules": [
+    {
+      "name": "replica-gain",
+      "version": 1,
+      "sha256": "ad07affb6a6565347270c8d41fe250a647918e9dd9428fb0e71826a4d636906e"
+    }
+  ],
+  "code": {
+    "path": "tools/analysis/replica_gain.py",
+    "commit": "047fe13"
+  },
+  "params": {},
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "12e050cff71c41d52285f3733a88844c3e90e90cc57903c61f56f24800ee1304"
+    }
+  ],
+  "key": [
+    "scope"
+  ],
+  "columns": [
+    {
+      "name": "scope",
+      "type": "string",
+      "role": "key"
+    },
+    {
+      "name": "idle_cases_holding",
+      "type": "int",
+      "role": "measure"
+    },
+    {
+      "name": "busy_cases_holding",
+      "type": "int",
+      "role": "measure"
+    },
+    {
+      "name": "refuting_cases",
+      "type": "int",
+      "role": "measure"
+    },
+    {
+      "name": "undecided_cases",
+      "type": "int",
+      "role": "measure"
+    }
+  ],
+  "limits": [
+    {
+      "severity": "warn",
+      "text": "One of the five H200 speech recognition runs (repeat 5) ran in gpu-short on another H200 (no NVL in its name, 570.86.15) and host. After the fact, the same case on repeats 1 to 4 alone has the same outcome; this check is not part of the rule."
+    },
+    {
+      "severity": "warn",
+      "text": "The speech recognition outcomes depend on the latency limit of 1.5 times. After the fact, at 1.75 the L40S case, and at 2.0 both cases, fall between the two busy-share bounds, where nothing is predicted. At no factor tried, up to 3.0, did several processes reach the throughput of the best single instance."
+    },
+    {
+      "severity": "warn",
+      "text": "G of 0 means no setting with several processes met the latency limit, not that it served nothing."
+    },
+    {
+      "severity": "warn",
+      "text": "The H200 text case has a busy share of 0.601 against a bound of 0.6; on the other side of the bound it would also count against the prediction."
+    },
+    {
+      "severity": "info",
+      "text": "The interval covers run-to-run variation only, not the choice of settings or the busy share. All samples wait at the start, inputs repeat (one text prompt, four image prompts, eight audio clips), and the text model is bound by the host CPU."
+    },
+    {
+      "severity": "info",
+      "text": "L40S runs span two drivers, 570.86.15 and 595.58.03. p95 is the nearest rank, a choice of the script; the rule names no method."
+    }
+  ],
+  "status": "ok",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-25"
+}
