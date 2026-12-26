@@ -43,58 +43,74 @@
     {
       "name": "model",
       "type": "string",
-      "role": "key"
+      "role": "key",
+      "label": "Model"
     },
     {
       "name": "gpu",
       "type": "string",
-      "role": "key"
+      "role": "key",
+      "label": "GPU"
     },
     {
       "name": "limit_s",
       "type": "float",
       "role": "measure",
-      "unit": "s"
+      "unit": "s",
+      "label": "Latency limit",
+      "format": "0.000"
     },
     {
       "name": "batch",
       "type": "int",
-      "role": "measure"
+      "role": "measure",
+      "label": "Single: batch"
     },
     {
       "name": "s",
       "type": "float",
-      "role": "measure"
+      "role": "measure",
+      "label": "Busy share s",
+      "format": "0.000"
     },
     {
       "name": "kind",
       "type": "string",
-      "role": "label"
+      "role": "label",
+      "label": "Case"
     },
     {
       "name": "multi",
       "type": "string",
-      "role": "label"
+      "role": "label",
+      "label": "Best replicas (processes x batch)"
     },
     {
       "name": "g",
       "type": "float",
-      "role": "measure"
+      "role": "measure",
+      "label": "G",
+      "format": "0.000"
     },
     {
       "name": "g_low",
       "type": "float",
-      "role": "measure"
+      "role": "measure",
+      "label": "G low",
+      "format": "0.000"
     },
     {
       "name": "g_high",
       "type": "float",
-      "role": "measure"
+      "role": "measure",
+      "label": "G high",
+      "format": "0.000"
     },
     {
       "name": "outcome",
       "type": "string",
-      "role": "label"
+      "role": "label",
+      "label": "Outcome"
     }
   ],
   "limits": [

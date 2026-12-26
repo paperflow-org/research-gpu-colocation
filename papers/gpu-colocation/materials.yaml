@@ -1,2 +1,25 @@
 schema_version: "1.0"
-items: []
+items:
+  - {ref: gc:H-006, role: claim}
+  - {ref: gc:R-1, role: claim}
+  - {ref: gc:P-001, role: evidence}
+  - {ref: gc:P-002, role: evidence}
+  - {ref: gc:P-003, role: limits, note: "Exploratory: the dependence on the latency limit"}
+  - {ref: gc:R-2, role: limits}
+  - {ref: gc:D-001, role: method}
+  - {ref: gc:Q-008, role: method}
+  - {ref: gc:replica-gain, role: method}
+  - {ref: gc:S-017, role: background}
+  - {ref: gc:S-018, role: background}
+  - {ref: gc:S-019, role: background}
+  - {ref: gc:S-020, role: background}
+  - {ref: gc:H-001, role: limits, note: "Draft, never run"}
+  - {ref: gc:H-003, role: limits, note: "Draft, never run"}
+  - {ref: gc:I-001, role: dropped, note: "Innovation of the unrun H-001"}
+  - {ref: gc:I-003, role: dropped, note: "Innovation of the unrun H-003"}
+  - {ref: gc:S-001, role: dropped, note: "Prior work for the unrun hypotheses"}
+  - {ref: gc:S-002, role: dropped, note: "Prior work for the unrun hypotheses"}
+  - {ref: gc:S-005, role: dropped, note: "Prior work for the unrun hypotheses"}
+  - {ref: gc:S-006, role: dropped, note: "Prior work for the unrun hypotheses"}
+  - {ref: gc:S-011, role: dropped, note: "Prior work for the unrun hypotheses"}
+  - {ref: gc:S-013, role: dropped, note: "Prior work for the unrun hypotheses"}

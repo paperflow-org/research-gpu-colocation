@@ -1,4 +1,7 @@
 schema_version: "1.0"
-main_claim: "Not yet tested: a demonstration study with its own data of when several processes of one small model beat batching (H-006). Batching against several processes is already reported, and no novelty is claimed."
-selected: []
+main_claim: "For three small models on two GPUs, a GPU left idle by one batched instance did not mean that several processes would serve more within the latency limit (H-006, refuted). The speech recognition result that refutes it depends on the latency limit. Batching against several processes is already reported, and no novelty is claimed."
+selected:
+  - {ref: gc:H-006, role: result}
+  - {ref: gc:H-001, role: limitation}
+  - {ref: gc:H-003, role: limitation}
 excluded: []

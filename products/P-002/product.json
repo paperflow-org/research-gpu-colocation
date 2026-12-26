@@ -42,27 +42,32 @@
     {
       "name": "scope",
       "type": "string",
-      "role": "key"
+      "role": "key",
+      "label": "Scope"
     },
     {
       "name": "idle_cases_holding",
       "type": "int",
-      "role": "measure"
+      "role": "measure",
+      "label": "Idle cases holding"
     },
     {
       "name": "busy_cases_holding",
       "type": "int",
-      "role": "measure"
+      "role": "measure",
+      "label": "Busy cases holding"
     },
     {
       "name": "refuting_cases",
       "type": "int",
-      "role": "measure"
+      "role": "measure",
+      "label": "Refuting cases"
     },
     {
       "name": "undecided_cases",
       "type": "int",
-      "role": "measure"
+      "role": "measure",
+      "label": "Undecided cases"
     }
   ],
   "limits": [

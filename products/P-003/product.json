@@ -1,0 +1,151 @@
+{
+  "id": "P-003",
+  "schema_version": "1.0",
+  "kind": "table",
+  "title": "The same cases at other latency limits (exploratory)",
+  "question": "How do the best settings, the busy share and G change when the latency limit is another multiple of the 1x1 latency? Chosen after the data; not part of the decision rule.",
+  "purpose": "context",
+  "answers": [
+    "Q-008"
+  ],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-001",
+      "sha256": "77a537edf129474127a40315a5b733611a94ca2d387ee0054265255e887e6371"
+    }
+  ],
+  "rules": [
+    {
+      "name": "replica-gain",
+      "version": 1,
+      "sha256": "ad07affb6a6565347270c8d41fe250a647918e9dd9428fb0e71826a4d636906e"
+    }
+  ],
+  "code": {
+    "path": "tools/analysis/limit_sensitivity.py",
+    "commit": "8371b70",
+    "sha256": "1f66f62768623c533068cb98ce3f969e4763d7b271ae687e2c2d441cf9588135"
+  },
+  "params": {
+    "latency_factors": [
+      1.5,
+      1.75,
+      2,
+      2.5,
+      3
+    ]
+  },
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "33bb7897271247f20a733bfd1fb3bf81e47147c41c6e4c68ea83b853a6cf9876"
+    }
+  ],
+  "key": [
+    "model",
+    "gpu",
+    "factor"
+  ],
+  "columns": [
+    {
+      "name": "model",
+      "type": "string",
+      "role": "key",
+      "label": "Model"
+    },
+    {
+      "name": "gpu",
+      "type": "string",
+      "role": "key",
+      "label": "GPU"
+    },
+    {
+      "name": "factor",
+      "type": "string",
+      "role": "key",
+      "label": "Limit factor"
+    },
+    {
+      "name": "limit_s",
+      "type": "float",
+      "role": "measure",
+      "unit": "s",
+      "label": "Latency limit",
+      "format": "0.000"
+    },
+    {
+      "name": "batch",
+      "type": "int",
+      "role": "measure",
+      "label": "Single: batch"
+    },
+    {
+      "name": "s",
+      "type": "float",
+      "role": "measure",
+      "label": "Busy share s",
+      "format": "0.000"
+    },
+    {
+      "name": "kind",
+      "type": "string",
+      "role": "label",
+      "label": "Case"
+    },
+    {
+      "name": "multi",
+      "type": "string",
+      "role": "label",
+      "label": "Best replicas (processes x batch)"
+    },
+    {
+      "name": "g",
+      "type": "float",
+      "role": "measure",
+      "label": "G",
+      "format": "0.000"
+    },
+    {
+      "name": "g_low",
+      "type": "float",
+      "role": "measure",
+      "label": "G low",
+      "format": "0.000"
+    },
+    {
+      "name": "g_high",
+      "type": "float",
+      "role": "measure",
+      "label": "G high",
+      "format": "0.000"
+    },
+    {
+      "name": "outcome",
+      "type": "string",
+      "role": "label",
+      "label": "Outcome"
+    },
+    {
+      "name": "multi_ratio",
+      "type": "float",
+      "role": "measure",
+      "label": "Lowest replica p95 over 1x1 p95",
+      "format": "0.00"
+    }
+  ],
+  "limits": [
+    {
+      "severity": "warn",
+      "text": "Exploratory: the factors were chosen after the data was seen, and the outcome column only applies the rule's reading to another limit. The recorded verdict uses the factor 1.5 alone."
+    },
+    {
+      "severity": "info",
+      "text": "Only the factor changes; the settings, runs, throughput, busy share and interval are those of P-001, with the same limits."
+    }
+  ],
+  "status": "ok",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-25"
+}
