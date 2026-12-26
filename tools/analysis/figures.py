@@ -34,16 +34,16 @@ def save(fig, product, name):
 def gain_vs_busy():
     fig, ax = plt.subplots(figsize=(6.4, 3.9))
     ax.axvspan(0.45, 0.6, ymin=1.2 / 1.45, color="#2a78d6", alpha=0.08, lw=0)
-    ax.axvspan(0.9, 0.97, ymax=1.05 / 1.45, color="#2a78d6", alpha=0.08, lw=0)
+    ax.axvspan(0.9, 1.0, ymax=1.05 / 1.45, color="#2a78d6", alpha=0.08, lw=0)
     for x in (0.6, 0.9):
         ax.axvline(x, color=INK, lw=0.8, ls=":")
     ax.plot([0.45, 0.6], [1.2, 1.2], color=INK, lw=1.2)
-    ax.plot([0.9, 0.97], [1.05, 1.05], color=INK, lw=1.2)
+    ax.plot([0.9, 1.0], [1.05, 1.05], color=INK, lw=1.2)
     ax.axhline(1, color="#999999", lw=0.8, ls="--")
-    for x, y, text in ((0.525, 1.33, "idle: predicted\nG at least 1.2"), (0.935, 1.33, "busy: predicted\nG at most 1.05"),
+    for x, y, text in ((0.525, 1.33, "idle: predicted\nG at least 1.2"), (0.95, 1.33, "busy: predicted\nG at most 1.05"),
                        (0.75, 1.33, "nothing predicted")):
         ax.text(x, y, text, ha="center", va="center", color=INK, fontsize=8)
-    offset = {("asr", "h200"): (-6, 10), ("asr", "l40s"): (10, 10), ("image", "l40s"): (0, 10), ("text", "h200"): (34, 6),
+    offset = {("asr", "h200"): (-10, 11), ("asr", "l40s"): (14, 11), ("image", "l40s"): (8, 10), ("text", "h200"): (34, 6),
               ("image", "h200"): (32, 3), ("text", "l40s"): (-34, -10)}
     for r in table("P-001"):
         (label, color), (card, marker, _) = MODEL[r["model"]], CARD[r["gpu"]]
@@ -57,7 +57,7 @@ def gain_vs_busy():
                     ha="center", fontsize=8)
     ax.text(0.75, 0.24, "hollow: no tested setting with several\nprocesses was within the limit (G set to 0)",
             ha="center", color=INK, fontsize=8)
-    ax.set(xlim=(0.45, 0.97), ylim=(0, 1.45), xlabel="GPU busy share s of the best single instance",
+    ax.set(xlim=(0.45, 1.0), ylim=(0, 1.45), xlabel="GPU busy share s of the best single instance",
            ylabel="Replica gain G")
     save(fig, "P-001", "gain-vs-busy")
 
@@ -75,13 +75,14 @@ def latency_throughput():
                         color=color, ms=5, label=label)
                 if kind == "one process":
                     for r in pts:
-                        if r["setting"] in ("1x1", "1x8", "1x32"):
+                        if r["setting"] in ("1x1", "1x32"):
                             ax.annotate(r["setting"][2:], (float(r["p95_over_limit"]), float(r["items_per_s"])),
-                                        xytext=(-3, 4), textcoords="offset points", ha="right", fontsize=7, color=ONE)
+                                        xytext=(-5, 1), textcoords="offset points", ha="right", fontsize=7, color=ONE)
             ax.axvline(1, color=INK, lw=1, ls=":")
             ax.set_xscale("log")
             ax.set_xticks([0.5, 1, 2, 5, 10, 20], ["0.5", "1", "2", "5", "10", "20"])
             ax.minorticks_off()
+            ax.set_xlim(0.4, 24)
             ax.set_ylim(bottom=0)
             ax.margins(y=0.24)
             ax.set_title(f"{MODEL[model][0]}, {CARD[card][0]}", fontsize=9, pad=9)
