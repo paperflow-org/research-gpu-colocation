@@ -1,0 +1,11 @@
+id: V-018
+schema_version: "1.0"
+on: v2
+label: codex-methods
+reviewer: ai
+agent: codex
+gist: How were the eight clips ordered, grouped into batches and split across processes? Report the assignment and decoded token counts so readers can check for unequal work across replicas.
+concerns:
+  - PS-4
+  - gc:D-001
+disposition: pending

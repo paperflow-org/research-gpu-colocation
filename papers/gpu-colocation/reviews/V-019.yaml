@@ -1,0 +1,11 @@
+id: V-019
+schema_version: "1.0"
+on: v2
+label: codex-methods
+reviewer: ai
+agent: codex
+gist: The claim that the host CPU limited text generation lacks a reported diagnostic. Give the evidence and specify how the 16 cores and CPU threads were allocated across processes.
+concerns:
+  - PS-4
+  - PS-8
+disposition: pending

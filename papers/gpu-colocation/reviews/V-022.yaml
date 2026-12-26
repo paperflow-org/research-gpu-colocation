@@ -1,0 +1,11 @@
+id: V-022
+schema_version: "1.0"
+on: v2
+label: copilot-skeptic
+reviewer: ai
+agent: copilot
+gist: The ASR refutation hinges on replicas failing a p95 gate, but that tail estimate is pooled across five runs with as few as 8 calls per run; report latency uncertainty and whether the gate outcome is robust.
+concerns:
+  - PS-4
+  - gc:P-001
+disposition: pending

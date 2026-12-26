@@ -1,0 +1,12 @@
+id: V-017
+schema_version: "1.0"
+on: v2
+label: codex-methods
+reviewer: ai
+agent: codex
+gist: Both speech verdicts hinge on pooled p95. Show whether any replica qualifies or the best single batch changes when each run is omitted in turn and the baseline limit is recomputed.
+concerns:
+  - PS-4
+  - PS-5
+  - gc:P-001
+disposition: pending

@@ -1,0 +1,13 @@
+id: V-020
+schema_version: "1.0"
+on: v2
+label: codex-methods
+reviewer: ai
+agent: codex
+gist: G below one establishes a geometric mean of paired ratios below one. To claim the single instance matched or beat mean throughput, also report the arithmetic means for both winning settings.
+concerns:
+  - PS-1
+  - PS-7
+  - PS-10
+  - gc:P-005
+disposition: pending
