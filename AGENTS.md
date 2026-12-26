@@ -9,7 +9,7 @@ A Paperflow study (`STUDY.yaml`, name `gpu-colocation`) of when several small mo
 - Keep compute utilization and memory occupancy apart.
 - Write everything in English. Commit subjects use conventional prefixes (`feat:`, `docs:`, `chore:`).
 - Do not commit model weights, audio or image corpora, `.paperflow/`, secrets or account details.
-- GPU runs go to the Explorer cluster (Slurm), through the scripts in `tools/hpc/` (`probe`, `replicas`, `solo`). Do not start them unless asked.
+- GPU runs go to the Explorer cluster (Slurm), through the scripts in `tools/hpc/` (`probe`, `replicas`, `solo`, `threads`). Do not start them unless asked.
 - `Dockerfile` builds a static site from the working tree (see README). Build it from a committed state, and pass `--build-arg VIEWER_IMAGE=...` outside the deployment machine.
 - `.gitea/workflows/sync-main.yml` fast-forwards GitHub's `main` to the NAS `main`. Push to `origin`; never force-push.
 
