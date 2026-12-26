@@ -5,8 +5,8 @@ status: active
 csl:
   type: article-journal
   title: "ParvaGPU: Efficient Spatial GPU Sharing for Large-Scale DNN Inference in Cloud Environments"
-  authors: ["Munkyu Lee", "Sihoon Seong", "Minki Kang", "Jihyuk Lee", "Gap-Joo Na", "In-Geol Chun", "Dimitrios Nikolopoulos", "Cheol-Ho Hong"]
-  year: 2024
-  container: "arXiv preprint arXiv:2409.14447"
+  author: [{family: "Lee", given: "Munkyu"}, {family: "Seong", given: "Sihoon"}, {family: "Kang", given: "Minki"}, {family: "Lee", given: "Jihyuk"}, {family: "Na", given: "Gap-Joo"}, {family: "Chun", given: "In-Geol"}, {family: "Nikolopoulos", given: "Dimitrios"}, {family: "Hong", given: "Cheol-Ho"}]
+  issued: {date-parts: [[2024]]}
+  container-title: "arXiv preprint arXiv:2409.14447"
 url: https://arxiv.org/abs/2409.14447
 tags: [innovation-survey, read-key-passages]

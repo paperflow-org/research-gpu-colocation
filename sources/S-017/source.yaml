@@ -5,8 +5,11 @@ status: active
 csl:
   type: webpage
   title: "asrpack: one speech model on one GPU as one copy, packed copies (MPS) or batching"
-  authors: ["spandanroy"]
-  year: 2026
+  author: [{literal: "spandanroy"}]
+  issued: {date-parts: [[2026]]}
 url: https://github.com/spandanroy/asrpack
-accessed: 2026-12-23
+accessed: 2026-12-25
 tags: [innovation-survey, read-full-text]
+copy: {file: original.md, sha256: 6988260777f8cc67fc28311cab7a14fcb15002f1acea4a391a86d044353f5e5b, text: text.txt, text_sha256: 6988260777f8cc67fc28311cab7a14fcb15002f1acea4a391a86d044353f5e5b}
+license_note: "README.md of github.com/spandanroy/asrpack at commit 0e32ba743824b8d704f9d534ba7f4bf62132b832 (3 Dec 2026), Copyright (c) 2026 Spandan Roy, MIT licence (LICENSE in this folder); text.txt is the same text"
+verified: {status: verified, by: kun-yu, date: 2026-12-25, method: read}

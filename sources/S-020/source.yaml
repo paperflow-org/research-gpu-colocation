@@ -3,8 +3,14 @@ schema_version: "1.0"
 type: paper
 status: active
 csl:
-  type: article-journal
+  type: paper-conference
   title: "Beyond Utilization: Energy-Conscious GPU Sharing for Inference Serving"
-  authors: ["Prasoon Sinha", "Dimitrios Liakopoulos", "Nathan Lemma", "Neeraja J. Yadwadkar"]
+  container-title: "Proceedings of the ACM SIGOPS 32nd Symposium on Operating Systems Principles (SOSP '26)"
+  DOI: "10.1145/3830418.3843913"
+  issued: {date-parts: [[2026]]}
+  author: [{family: "Sinha", given: "Prasoon"}, {family: "Liakopoulos", given: "Dimitrios"}, {family: "Lemma", given: "Nathan"}, {family: "Yadwadkar", given: "Neeraja J."}]
 url: https://ut-sysml.ece.utexas.edu/publications/prints/sosp2026_sinha.pdf
 tags: [innovation-survey, read-key-passages]
+copy: {file: original.pdf, sha256: 5bfa2301eca01dd335314cbe6982896137700a29f5b7879de48e0b24d536a077, text: text.txt, text_sha256: c17920639d5097423f01eb67c073b173d6be1c13a09c16aba0f6163a968fe39e}
+license_note: "Copyright 2026 the authors, CC BY 4.0 (stated on the first page); text.txt is a pdftotext extract"
+verified: {status: verified, by: kun-yu, date: 2026-12-25, method: read}
