@@ -1,0 +1,14 @@
+id: V-010
+schema_version: "1.0"
+on: v1
+label: codex-methods
+reviewer: ai
+agent: codex
+gist: PS-6 says no idle cases rules out refutation, but a busy case can refute if its lower bound exceeds 1.05. Report the busy-case outcomes at factors 2 through 3 to justify the verdict.
+concerns:
+  - PS-6
+  - gc:H-006
+  - gc:P-003
+disposition: addressed
+response: "The text now says that the busy cases still hold at those factors, so the rule would not be refuted either."
+responded_by: kun-yu

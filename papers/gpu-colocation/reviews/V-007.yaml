@@ -1,0 +1,14 @@
+id: V-007
+schema_version: "1.0"
+on: v1
+label: codex-methods
+reviewer: ai
+agent: codex
+gist: Both refutations hinge on replica p95 exceeding the limit. D-001 lists only per-run p95s, which cannot recover pooled p95. Identify the raw latency records and specify which models use batch or request timing.
+concerns:
+  - PS-4
+  - PS-5
+  - gc:D-001
+disposition: addressed
+response: "Methods now say that a latency is one model call on one batch and that the dataset records every one; every setting's pooled p95 is in a table."
+responded_by: kun-yu

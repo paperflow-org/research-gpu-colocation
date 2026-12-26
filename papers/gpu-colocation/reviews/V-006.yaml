@@ -1,0 +1,13 @@
+id: V-006
+schema_version: "1.0"
+on: v1
+label: codex-methods
+reviewer: ai
+agent: codex
+gist: The slowest process's elapsed time measures total makespan only if processes start together. Document the start barrier and how GPU completion was synchronized before stopping each timer.
+concerns:
+  - PS-4
+  - gc:replica-gain
+disposition: addressed
+response: "Methods now describe the common start, the warm-up and the GPU synchronization after each call."
+responded_by: kun-yu

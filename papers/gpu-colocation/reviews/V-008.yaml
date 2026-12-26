@@ -1,0 +1,13 @@
+id: V-008
+schema_version: "1.0"
+on: v1
+label: codex-methods
+reviewer: ai
+agent: codex
+gist: Summing kernel and copy durations can double-count overlap and inflate s. State how the profiled batch was chosen and whether overlapping GPU intervals were counted once.
+concerns:
+  - PS-4
+  - gc:replica-gain
+disposition: partly
+response: "Methods now say how the profiled batch was taken. The concern about double counting does not apply: overlapping intervals are merged in the script."
+responded_by: kun-yu

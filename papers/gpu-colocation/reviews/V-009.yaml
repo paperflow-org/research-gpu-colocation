@@ -1,0 +1,14 @@
+id: V-009
+schema_version: "1.0"
+on: v1
+label: codex-methods
+reviewer: ai
+agent: codex
+gist: The replica grid stops at batch 2 for four processes and 1 for eight. Explain the asymmetric search and qualify the claim that no replica setting met the limit as applying to tested settings.
+concerns:
+  - PS-4
+  - PS-5
+  - PS-9
+disposition: addressed
+response: "Methods explain that the grid is not full, claims are limited to tested settings, and the batch ceiling is a limitation."
+responded_by: kun-yu

@@ -1,0 +1,15 @@
+id: V-004
+schema_version: "1.0"
+on: v1
+label: claude-referee
+reviewer: ai
+agent: claude
+model: claude-opus-5-6
+gist: "s is kernel and copy time from one profiled batch: it shows that something ran, not how full the GPU was, and may include profiler overhead. Discuss this validity limit and how s varies across runs."
+concerns:
+  - PS-4
+  - PS-8
+  - gc:P-001
+disposition: partly
+response: "Methods and limitations now say what s measures and that profiler overhead may be in it, and the range of s over runs is reported. The measure itself is unchanged."
+responded_by: kun-yu

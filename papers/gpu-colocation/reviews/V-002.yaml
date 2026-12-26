@@ -1,0 +1,16 @@
+id: V-002
+schema_version: "1.0"
+on: v1
+label: claude-referee
+reviewer: ai
+agent: claude
+model: claude-opus-5-6
+gist: '"G below one in all six cases" counts three zeros set by rule (both ASR, image on L40S); only three ratios were measured. Say so wherever it backs the advice to batch first.'
+concerns:
+  - PS-1
+  - PS-7
+  - PS-9
+  - gc:P-001
+disposition: addressed
+response: "Abstract, discussion and results now say that a gain was measured in three cases; the other three are zeros set by the rule."
+responded_by: kun-yu

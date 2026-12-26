@@ -1,0 +1,16 @@
+id: V-001
+schema_version: "1.0"
+on: v1
+label: claude-referee
+reviewer: ai
+agent: claude
+model: claude-opus-5-6
+gist: G is set to 0 when no replica setting meets the limit, so the refutation shows infeasibility, not a measured lack of gain; also report the ASR throughput ratio without the limit and each setting's p95.
+concerns:
+  - PS-5
+  - PS-4
+  - gc:H-006
+  - gc:replica-gain
+disposition: addressed
+response: "The zeros are now called set by the rule, not measured. Added the comparison with no latency limit and every setting's p95."
+responded_by: kun-yu

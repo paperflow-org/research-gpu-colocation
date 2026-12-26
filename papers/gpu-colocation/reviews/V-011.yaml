@@ -1,0 +1,13 @@
+id: V-011
+schema_version: "1.0"
+on: v1
+label: copilot-skeptic
+reviewer: ai
+agent: copilot
+gist: Both refutations are the same ASR workload on two cards; with no idle text or image case, model identity is confounded with s. Add contrasting workloads or restrict the inference to ASR.
+concerns:
+  - PS-5
+  - gc:P-001
+disposition: addressed
+response: "The inference is restricted to speech recognition; no new workload was added."
+responded_by: kun-yu
