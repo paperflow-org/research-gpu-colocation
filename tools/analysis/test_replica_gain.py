@@ -2,6 +2,7 @@
 import contextlib, csv, io, json, shutil, tempfile, unittest
 from pathlib import Path
 
+import limit_sensitivity as ls
 import replica_gain as rg
 
 STUDY = Path(__file__).resolve().parents[2]
@@ -76,6 +77,17 @@ class ReplicaGain(unittest.TestCase):
         self.assertEqual(rows["l40s", "text"]["batch"], "8")
         self.assertEqual(self.table("P-002"), [{"scope": "all", "idle_cases_holding": "1", "busy_cases_holding": "1",
                                                 "refuting_cases": "2", "undecided_cases": "1"}])
+
+    def test_other_latency_limits(self):
+        self.make()
+        with contextlib.redirect_stdout(io.StringIO()):
+            ls.main(["--root", str(self.root)])
+        rows = {(r["gpu"], r["model"], r["factor"]): r for r in self.table("P-003")}
+        self.assertEqual(len(rows), 30)
+        # several processes take 1.6 times the latency of 1x1 here: out at 1.5, in at 1.75
+        self.assertEqual([rows["l40s", "asr", f]["multi"] for f in ("1.5", "1.75")], ["none", "4x1"])
+        self.assertAlmostEqual(float(rows["l40s", "asr", "1.75"]["g"]), 3.0)
+        self.assertAlmostEqual(float(rows["l40s", "asr", "1.5"]["multi_ratio"]), 1.6)
 
     def test_no_partial_result(self):
         self.make(skip=("h200", "asr", 5))
