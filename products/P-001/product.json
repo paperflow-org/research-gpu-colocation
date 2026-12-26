@@ -33,6 +33,11 @@
       "role": "data",
       "path": "data.csv",
       "sha256": "75322e7f72039acb3db6c748a823358ea6f3419e3618614ec271bfd88aa1a3b4"
+    },
+    {
+      "role": "chart",
+      "path": "gain-vs-busy.svg",
+      "sha256": "160f74491849b87443b85d54682c06b3050720371d578e52e74160bd2748cf76"
     }
   ],
   "key": [

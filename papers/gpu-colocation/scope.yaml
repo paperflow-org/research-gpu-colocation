@@ -1,5 +1,5 @@
 schema_version: "1.0"
-main_claim: "For three small models on two GPUs, a GPU left idle by one batched instance did not mean that several processes would serve more within the latency limit (H-006, refuted). The speech recognition result that refutes it depends on the latency limit. Batching against several processes is already reported, and no novelty is claimed."
+main_claim: "In speech recognition, the only one of three small models that left the GPU idle under one batched instance, no tested setting with several processes met the latency limit on either of two GPUs, so the prediction that replicas pay off on an idle GPU was refuted (H-006). The result depends on the latency limit. Batching against several processes is already reported, and no novelty is claimed."
 selected:
   - {ref: gc:H-006, role: result}
   - {ref: gc:H-001, role: limitation}

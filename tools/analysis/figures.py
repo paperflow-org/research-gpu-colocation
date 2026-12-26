@@ -55,7 +55,7 @@ def gain_vs_busy():
                         capsize=3, zorder=3)
         ax.annotate(f"{label} {card}", (s, g), xytext=offset[r["model"], r["gpu"]], textcoords="offset points",
                     ha="center", fontsize=8)
-    ax.text(0.72, 0.09, "hollow: no tested setting with several\nprocesses was within the limit (G set to 0)",
+    ax.text(0.75, 0.24, "hollow: no tested setting with several\nprocesses was within the limit (G set to 0)",
             ha="center", color=INK, fontsize=8)
     ax.set(xlim=(0.45, 0.97), ylim=(0, 1.45), xlabel="GPU busy share s of the best single instance",
            ylabel="Replica gain G")
@@ -83,8 +83,8 @@ def latency_throughput():
             ax.set_xticks([0.5, 1, 2, 5, 10, 20], ["0.5", "1", "2", "5", "10", "20"])
             ax.minorticks_off()
             ax.set_ylim(bottom=0)
-            ax.margins(y=0.2)
-            ax.set_title(f"{MODEL[model][0]}, {CARD[card][0]}", fontsize=9)
+            ax.margins(y=0.24)
+            ax.set_title(f"{MODEL[model][0]}, {CARD[card][0]}", fontsize=9, pad=9)
     fig.supxlabel("p95 latency over the limit (log scale); right of the dotted line is over the limit", fontsize=9)
     fig.supylabel("Samples per second", fontsize=9)
     handles, labels = axes[0][0].get_legend_handles_labels()

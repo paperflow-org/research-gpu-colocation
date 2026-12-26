@@ -4,25 +4,25 @@ sections:
     title: Abstract
     kind: abstract
     text: text.md#ps-1
-    answers: [gc:H-006]
-    uses: [gc:P-001, gc:P-002]
+    answers: [ gc:H-006 ]
+    uses: [ gc:P-001, gc:P-002 ]
   - id: PS-2
     title: Introduction
     kind: introduction
     text: text.md#ps-2
-    answers: [gc:H-006]
+    answers: [ gc:H-006 ]
     uses: []
   - id: PS-3
     title: Related work
     kind: related_work
     text: text.md#ps-3
-    answers: [gc:H-006]
+    answers: [ gc:H-006 ]
     uses: []
   - id: PS-4
     title: Methods
     kind: methods
     text: text.md#ps-4
-    answers: [gc:H-006]
+    answers: [ gc:H-006 ]
     uses: []
   - id: PS-5
     title: Results
@@ -32,21 +32,25 @@ sections:
     title: Dependence on the latency limit (exploratory)
     kind: results
     from: gc:R-2
+  - id: PS-10
+    title: Every setting, and no latency limit (exploratory)
+    kind: results
+    from: gc:R-3
   - id: PS-7
     title: Discussion
     kind: discussion
     text: text.md#ps-7
-    answers: [gc:H-006]
-    uses: [gc:P-001, gc:P-003]
+    answers: [ gc:H-006 ]
+    uses: [ gc:P-001, gc:P-003 ]
   - id: PS-8
     title: Limitations and future work
     kind: limitations
     text: text.md#ps-8
-    answers: [gc:H-006, gc:H-001, gc:H-003]
-    uses: [gc:P-001]
+    answers: [ gc:H-006, gc:H-001, gc:H-003 ]
+    uses: [ gc:P-001 ]
   - id: PS-9
     title: Conclusion
     kind: conclusion
     text: text.md#ps-9
-    answers: [gc:H-006]
-    uses: [gc:P-001]
+    answers: [ gc:H-006 ]
+    uses: [ gc:P-001 ]

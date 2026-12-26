@@ -41,6 +41,11 @@
       "role": "data",
       "path": "data.csv",
       "sha256": "33bb7897271247f20a733bfd1fb3bf81e47147c41c6e4c68ea83b853a6cf9876"
+    },
+    {
+      "role": "chart",
+      "path": "factor.svg",
+      "sha256": "17132c4a33b6210d563fbc76418c532b8668a32f6e1608b55d38c0c2bf81a946"
     }
   ],
   "key": [

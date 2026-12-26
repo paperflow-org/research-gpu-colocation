@@ -1,0 +1,108 @@
+{
+  "id": "P-004",
+  "schema_version": "1.0",
+  "kind": "table",
+  "title": "Every setting: throughput against p95 latency over the limit (exploratory)",
+  "question": "How fast was every setting, and how far from the frozen latency limit, for every model and card? A p95 value above one is over the limit.",
+  "purpose": "context",
+  "answers": [
+    "Q-008"
+  ],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-001",
+      "sha256": "77a537edf129474127a40315a5b733611a94ca2d387ee0054265255e887e6371"
+    }
+  ],
+  "rules": [
+    {
+      "name": "replica-gain",
+      "version": 1,
+      "sha256": "ad07affb6a6565347270c8d41fe250a647918e9dd9428fb0e71826a4d636906e"
+    }
+  ],
+  "code": {
+    "path": "tools/analysis/setting_tables.py",
+    "commit": "ce6cbba",
+    "sha256": "7be1af4216514a491c336e30dd3e574bb54fcd3395ee78ca1060d4a67f35cf39"
+  },
+  "params": {},
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "4b9152423703e5fc58776e9d63b4e869b87e0f50908cfa74c3c6f8233c094e77"
+    },
+    {
+      "role": "chart",
+      "path": "latency-throughput.svg",
+      "sha256": "ec3db0e0ff56189e111c2bafe98eca69db9df928a68ec311b12e6170f531f122"
+    }
+  ],
+  "key": [
+    "model",
+    "gpu",
+    "setting"
+  ],
+  "columns": [
+    {
+      "name": "model",
+      "type": "string",
+      "role": "key",
+      "label": "Model"
+    },
+    {
+      "name": "gpu",
+      "type": "string",
+      "role": "key",
+      "label": "GPU"
+    },
+    {
+      "name": "setting",
+      "type": "string",
+      "role": "key",
+      "label": "Setting (processes x batch)"
+    },
+    {
+      "name": "kind",
+      "type": "string",
+      "role": "label",
+      "label": "Kind"
+    },
+    {
+      "name": "items_per_s",
+      "type": "float",
+      "role": "measure",
+      "label": "Samples per second",
+      "format": "0.0"
+    },
+    {
+      "name": "p95_s",
+      "type": "float",
+      "role": "measure",
+      "label": "p95 (s)",
+      "format": "0.000"
+    },
+    {
+      "name": "p95_over_limit",
+      "type": "float",
+      "role": "measure",
+      "label": "p95 over the limit",
+      "format": "0.00"
+    }
+  ],
+  "limits": [
+    {
+      "severity": "warn",
+      "text": "Exploratory view of the runs behind P-001; the rule reads only the best settings."
+    },
+    {
+      "severity": "info",
+      "text": "A setting is processes x batch. Throughput is the mean over five runs; p95 is pooled over them. With 256 samples, a batch of 32 gives eight calls per run."
+    }
+  ],
+  "status": "ok",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-25"
+}

@@ -23,3 +23,6 @@ items:
   - {ref: gc:S-006, role: dropped, note: "Prior work for the unrun hypotheses"}
   - {ref: gc:S-011, role: dropped, note: "Prior work for the unrun hypotheses"}
   - {ref: gc:S-013, role: dropped, note: "Prior work for the unrun hypotheses"}
+  - {ref: gc:P-004, role: evidence, note: "Exploratory: every setting"}
+  - {ref: gc:P-005, role: limits, note: "Exploratory: no latency limit, and the range of the busy share"}
+  - {ref: gc:R-3, role: evidence}

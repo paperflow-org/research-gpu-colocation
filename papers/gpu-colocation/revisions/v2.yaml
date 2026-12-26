@@ -1,0 +1,100 @@
+schema_version: "1.0"
+version: v2
+from: v1
+items:
+  - id: A-1
+    comments:
+      - V-001
+      - V-002
+    reason: Three of the six gains are zeros set by the rule; say so wherever the
+      six cases were summed up, and add the comparison with no latency limit
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - gc:H-006
+      - gc:P-005
+      - gc:R-1
+      - gc:R-3
+      - PS-1
+      - PS-7
+      - PS-9
+      - PS-10
+  - id: A-2
+    comments:
+      - V-003
+      - V-011
+    reason: Both idle cases are one speech model; narrow the claim and state it as a
+      limitation
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - gc:H-006
+      - PS-1
+      - PS-7
+      - PS-8
+      - PS-9
+  - id: A-3
+    comments:
+      - V-010
+    reason: The argument that the rule could not be refuted at looser limits left
+      out the busy cases
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - gc:R-2
+      - PS-6
+  - id: A-4
+    comments:
+      - V-004
+      - V-008
+    reason: Say what the busy share measures, that overlapping intervals are counted
+      once, and how it varies between runs
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - gc:P-005
+      - PS-4
+      - PS-8
+  - id: A-5
+    comments:
+      - V-006
+      - V-007
+    reason: Describe the common start, the GPU synchronization and what one latency is
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - PS-4
+  - id: A-6
+    comments:
+      - V-009
+    reason: The grid of settings is not full and one case sits at the largest batch
+      tested; say that claims hold for tested settings
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - gc:P-004
+      - gc:R-1
+      - PS-4
+      - PS-5
+      - PS-8
+  - id: A-7
+    comments:
+      - V-005
+    reason: The paper had no figure; draw the cases against the rule, every setting
+      and the dependence on the latency limit
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - gc:P-001
+      - gc:P-003
+      - gc:P-004
+      - PS-5
+      - PS-6
+      - PS-10

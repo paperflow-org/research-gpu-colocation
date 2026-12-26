@@ -1,0 +1,116 @@
+{
+  "id": "P-005",
+  "schema_version": "1.0",
+  "kind": "table",
+  "title": "Without a latency limit, and the range of the busy share (exploratory)",
+  "question": "With no latency limit, is the best setting with several processes faster than the best single instance? How much does the busy share of the best single instance within the frozen limit vary between runs?",
+  "purpose": "context",
+  "answers": [
+    "Q-008"
+  ],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-001",
+      "sha256": "77a537edf129474127a40315a5b733611a94ca2d387ee0054265255e887e6371"
+    }
+  ],
+  "rules": [
+    {
+      "name": "replica-gain",
+      "version": 1,
+      "sha256": "ad07affb6a6565347270c8d41fe250a647918e9dd9428fb0e71826a4d636906e"
+    }
+  ],
+  "code": {
+    "path": "tools/analysis/setting_tables.py",
+    "commit": "ce6cbba",
+    "sha256": "7be1af4216514a491c336e30dd3e574bb54fcd3395ee78ca1060d4a67f35cf39"
+  },
+  "params": {},
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "e0c41fd0fcf8693cb2b3d0491715495b6c8d739c8e2c4775bfe1c95f97c46bf8"
+    }
+  ],
+  "key": [
+    "model",
+    "gpu"
+  ],
+  "columns": [
+    {
+      "name": "model",
+      "type": "string",
+      "role": "key",
+      "label": "Model"
+    },
+    {
+      "name": "gpu",
+      "type": "string",
+      "role": "key",
+      "label": "GPU"
+    },
+    {
+      "name": "single",
+      "type": "string",
+      "role": "label",
+      "label": "Best single, no limit"
+    },
+    {
+      "name": "multi",
+      "type": "string",
+      "role": "label",
+      "label": "Best replicas, no limit"
+    },
+    {
+      "name": "g",
+      "type": "float",
+      "role": "measure",
+      "label": "G",
+      "format": "0.000"
+    },
+    {
+      "name": "g_low",
+      "type": "float",
+      "role": "measure",
+      "label": "G low",
+      "format": "0.000"
+    },
+    {
+      "name": "g_high",
+      "type": "float",
+      "role": "measure",
+      "label": "G high",
+      "format": "0.000"
+    },
+    {
+      "name": "s_min",
+      "type": "float",
+      "role": "measure",
+      "label": "s lowest run",
+      "format": "0.000"
+    },
+    {
+      "name": "s_max",
+      "type": "float",
+      "role": "measure",
+      "label": "s highest run",
+      "format": "0.000"
+    }
+  ],
+  "limits": [
+    {
+      "severity": "warn",
+      "text": "Exploratory, chosen after the data. It is not part of the rule and does not change the verdict."
+    },
+    {
+      "severity": "warn",
+      "text": "Ignoring the limit compares throughput alone, whatever the latency. It holds only within the settings tested, at most batch 32 for one process."
+    }
+  ],
+  "status": "ok",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-25"
+}
