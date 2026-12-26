@@ -4,6 +4,7 @@ from pathlib import Path
 
 import limit_sensitivity as ls
 import replica_gain as rg
+import setting_tables as st
 
 STUDY = Path(__file__).resolve().parents[2]
 P = rg.params(STUDY)
@@ -88,6 +89,19 @@ class ReplicaGain(unittest.TestCase):
         self.assertEqual([rows["l40s", "asr", f]["multi"] for f in ("1.5", "1.75")], ["none", "4x1"])
         self.assertAlmostEqual(float(rows["l40s", "asr", "1.75"]["g"]), 3.0)
         self.assertAlmostEqual(float(rows["l40s", "asr", "1.5"]["multi_ratio"]), 1.6)
+
+    def test_setting_tables(self):
+        self.make()
+        with contextlib.redirect_stdout(io.StringIO()):
+            st.main(["--root", str(self.root)])
+        settings = {r["setting"]: r for r in self.table("P-004")}
+        self.assertEqual(len(settings), 14)
+        # 1x1 sets the limit at 1.5 times its own latency
+        self.assertAlmostEqual(float(settings["1x1"]["asr_l40s_p95"]), 1 / 1.5, places=5)
+        self.assertAlmostEqual(float(settings["4x1"]["asr_l40s_p95"]), 1.6 / 1.5, places=5)
+        cases = {(r["gpu"], r["model"]): r for r in self.table("P-005")}
+        # with no limit 8x1, the fastest and slowest to answer, counts
+        self.assertEqual((cases["l40s", "asr"]["multi"], float(cases["l40s", "asr"]["g"])), ("8x1", 10.0))
 
     def test_no_partial_result(self):
         self.make(skip=("h200", "asr", 5))
