@@ -94,11 +94,11 @@ class ReplicaGain(unittest.TestCase):
         self.make()
         with contextlib.redirect_stdout(io.StringIO()):
             st.main(["--root", str(self.root)])
-        settings = {r["setting"]: r for r in self.table("P-004")}
-        self.assertEqual(len(settings), 14)
+        settings = {(r["gpu"], r["model"], r["setting"]): r for r in self.table("P-004")}
+        self.assertEqual(len(settings), 6 * 14)
         # 1x1 sets the limit at 1.5 times its own latency
-        self.assertAlmostEqual(float(settings["1x1"]["asr_l40s_p95"]), 1 / 1.5, places=5)
-        self.assertAlmostEqual(float(settings["4x1"]["asr_l40s_p95"]), 1.6 / 1.5, places=5)
+        self.assertAlmostEqual(float(settings["l40s", "asr", "1x1"]["p95_over_limit"]), 1 / 1.5, places=5)
+        self.assertAlmostEqual(float(settings["l40s", "asr", "4x1"]["p95_over_limit"]), 1.6 / 1.5, places=5)
         cases = {(r["gpu"], r["model"]): r for r in self.table("P-005")}
         # with no limit 8x1, the fastest and slowest to answer, counts
         self.assertEqual((cases["l40s", "asr"]["multi"], float(cases["l40s", "asr"]["g"])), ("8x1", 10.0))
