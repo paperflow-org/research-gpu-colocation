@@ -1,1 +1,6 @@
 run_id,started,finished,job_id,code_version,env,status,notes
+l40s-asr-r1-12939601,2026-12-26T02:35:55-05:00,2026-12-26T02:46:27-05:00,12939601,f271656,NVIDIA L40S; driver 595.58.03; node d4050; python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0,complete,
+l40s-asr-r2-12939602,2026-12-26T02:46:35-05:00,2026-12-26T02:57:37-05:00,12939602,f271656,NVIDIA L40S; driver 595.58.03; node d4050; python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0,complete,
+l40s-asr-r3-12940047,2026-12-26T02:55:07-05:00,2026-12-26T03:05:37-05:00,12940047,f271656,NVIDIA L40S; driver 595.58.03; node d4050; python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0,complete,
+l40s-asr-r4-12940329,2026-12-26T02:58:20-05:00,2026-12-26T03:08:40-05:00,12940329,f271656,NVIDIA L40S; driver 595.58.03; node d4050; python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0,complete,
+l40s-asr-r5-12940577,2026-12-26T03:08:54-05:00,2026-12-26T03:19:31-05:00,12940577,f271656,NVIDIA L40S; driver 595.58.03; node d4050; python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0,complete,

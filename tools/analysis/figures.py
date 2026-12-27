@@ -3,7 +3,8 @@
 
     uv run --with matplotlib python tools/analysis/figures.py
 
-Writes products/P-001/gain-vs-busy.svg, products/P-003/factor.svg and products/P-004/latency-throughput.svg.
+Writes products/P-001/gain-vs-busy.svg, products/P-003/factor.svg, products/P-004/latency-throughput.svg and
+products/P-007/threads.svg.
 """
 import csv
 from pathlib import Path
@@ -94,6 +95,36 @@ def latency_throughput():
     save(fig, "P-004", "latency-throughput")
 
 
+def threads():
+    """Speech recognition on L40S: every setting as run, and with the CPU threads of each process limited."""
+    rows = table("P-007")
+    fig, ax = plt.subplots(figsize=(6.4, 3.9))
+    ax.axvline(1, color=INK, lw=1, ls=":")
+    single = [r for r in rows if r["setting"].startswith("1x")]
+    ax.plot([float(r["p95_over_limit_limited"]) for r in single], [float(r["items_per_s_limited"]) for r in single], "o",
+            color=ONE, ms=6, label="one process")
+    for i, r in enumerate(r for r in rows if not r["setting"].startswith("1x")):
+        x = [float(r["p95_over_limit_default"]), float(r["p95_over_limit_limited"])]
+        y = [float(r["items_per_s_default"]), float(r["items_per_s_limited"])]
+        ax.plot(x, y, color="#bbbbbb", lw=1, zorder=1)
+        ax.plot(x[0], y[0], "^", ms=6, mfc="white", mec=MANY, mew=1.4, label="several processes, as run" if i == 0 else None)
+        ax.plot(x[1], y[1], "^", ms=6, color=MANY, label="several processes, threads limited" if i == 0 else None)
+        offset = {"2x1": (-12, 2), "2x2": (-12, 3), "2x4": (-12, 3), "4x1": (13, -2), "8x1": (13, -4)}.get(r["setting"], (13, -3))
+        ax.annotate(r["setting"], (x[1], y[1]), xytext=offset, textcoords="offset points", ha="center", fontsize=7)
+    for r in single:
+        if r["setting"] in ("1x4", "1x8"):
+            ax.annotate(r["setting"], (float(r["p95_over_limit_limited"]), float(r["items_per_s_limited"])),
+                        xytext=(12, -9), textcoords="offset points", ha="center", fontsize=7, color=ONE)
+    ax.set_xscale("log")
+    ax.set_xticks([0.7, 1, 1.5, 2, 3], ["0.7", "1", "1.5", "2", "3"])
+    ax.minorticks_off()
+    ax.set_ylim(bottom=0)
+    ax.set(xlabel="p95 latency over the limit (log scale); right of the dotted line is over the limit",
+           ylabel="Samples per second")
+    ax.legend(loc="upper left", bbox_to_anchor=(0, 1.16), ncol=3, fontsize=8)
+    save(fig, "P-007", "threads")
+
+
 def factor():
     rows = table("P-003")
     fig, (left, right) = plt.subplots(1, 2, figsize=(7.2, 3.1))
@@ -125,3 +156,4 @@ if __name__ == "__main__":
     gain_vs_busy()
     factor()
     latency_throughput()
+    threads()

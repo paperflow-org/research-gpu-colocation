@@ -2,8 +2,8 @@
 """Every setting of H-006 side by side, and the cases with no latency limit. Exploratory: not part of the rule.
 
 Writes products/P-004/data.csv (one row per model, card and setting: throughput, p95 and p95 over the frozen limit)
-and products/P-005/data.csv (one row per case: G computed as in the rule replica-gain but with no latency limit, and the
-range over runs of the busy share of the best single instance within the frozen limit). Standard library only.
+and products/P-005/data.csv (one row per case: the arithmetic mean throughput of the best single instance and the best setting with several
+processes and G computed as in the rule replica-gain, all with no latency limit, and the range over runs of the busy share of the best single instance within the frozen limit). Standard library only.
 
 usage: setting_tables.py [--root <study root>]
 """
@@ -33,7 +33,10 @@ def main(argv=None):
                                "items_per_s": statistics.fmean(v["thr"] for v in done), "p95_s": p95,
                                "p95_over_limit": p95 / frozen["limit_s"]})
         busy = [settings[f"1x{frozen['batch']}"]["busy"] for _, settings in runs.values()]
+        def mean_thr(setting):
+            return statistics.fmean(settings[setting]["thr"] for _, settings in runs.values())
         cases.append({"model": model, "gpu": card, "single": f"1x{free['batch']}", "multi": free["multi"],
+                      "single_items_per_s": mean_thr(f"1x{free['batch']}"), "multi_items_per_s": mean_thr(free["multi"]),
                       "g": free["g"], "g_low": free["g_low"], "g_high": free["g_high"],
                       "s_min": min(busy), "s_max": max(busy)})
     rg.write(args.root / "products/P-004/data.csv", by_setting)

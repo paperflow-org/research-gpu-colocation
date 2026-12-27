@@ -5,7 +5,7 @@ Exploratory: not part of the rule. Writes products/P-006/data.csv (one row per c
 rule replica-gain computes it, and the setting with several processes nearest the limit) and products/P-007/data.csv
 (one row per card and setting: throughput, p95 over the limit and CPU cores busy, both ways). Standard library only.
 
-usage: thread_check.py [--root <study root>] [--limited <dataset folder>]
+usage: thread_check.py [--root <study root>] [--limited <dataset folder>] [--cards <card> ...]
 """
 import argparse, json, statistics
 from pathlib import Path
@@ -45,11 +45,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     ap.add_argument("--limited", default="data/D-002")
+    ap.add_argument("--cards", nargs="+", help="only these cards, while the runs of the others are still missing")
     args = ap.parse_args(argv)
     p = rg.params(args.root)
     folders = {"default": args.root / "data/D-001", "limited": args.root / args.limited}
     cases, table = [], []
-    for card in p["cards"]:
+    for card in args.cards or p["cards"]:
         both = {}
         for threads, folder in folders.items():
             runs = load(folder, card, p)

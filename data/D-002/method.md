@@ -21,3 +21,9 @@ Script: [tools/hpc/threads/total.sbatch](../../tools/hpc/threads/total.sbatch), 
 - Otherwise, including a case that is no longer idle, the control does not decide, and the paper says so.
 
 Limiting threads is one remedy. Running all processes on the same 16 cores stays as it was, so a result like D-001's does not show that the CPU plays no part.
+
+## Added on 2026-12-27: L40S first
+
+The five L40S runs were complete on 2026-12-26. The five H200 runs were still waiting in the `sharing` queue a day after they were submitted, every GPU of its one H200 node taken. The L40S runs are therefore analysed and reported on their own (`thread_check.py --cards l40s`), with the computations and the reading fixed above; H200 is added when its runs are there. The robustness table ([tools/analysis/robustness.py](../../tools/analysis/robustness.py)) was written after the L40S values had been seen.
+
+`raw/` holds the run folders as fetched, without process logs, MPS logs and start markers, and `raw/jobs.txt` the submissions of the driver.

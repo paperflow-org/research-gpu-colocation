@@ -1,0 +1,14 @@
+job 12940577 node d4050 card l40s model asr repeat 5 samples 256 cpus 16
+started 2026-12-26T03:08:54-05:00 commit f271656
+order 1x4 1x8 4x2 2x16 8x1 1x2 2x1 2x2 1x1 2x4 1x32 4x1 1x16 2x8
+NVIDIA L40S, 595.58.03, 46068 MiB, 0 MiB
+python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0
+15f131457a426dfdec5cc7567e7bb223fe82038b126b1ee2c5714337ff14b9f0  total.sbatch
+ba97858cc34319e3aa7fad57735a749a9abe25e0b119e2792b371a52297e1ef3  worker.py
+800436b9fba6951e8ca736b167cd337c6e5e042d3baed28b14037b487145cfef  summarize.py
+job environment: 
+default torch threads 16 cores visible 16
+processes 1 torch threads per process 16
+processes 2 torch threads per process 8
+processes 4 torch threads per process 4
+processes 8 torch threads per process 2

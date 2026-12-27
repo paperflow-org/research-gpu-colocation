@@ -6,7 +6,10 @@ derived_from: []
 method:
   protocol: method.md
   cites: []
+  collect: "tools/hpc/threads/drive.sbatch and total.sbatch on Explorer"
 runs: runs.csv
+collected_by: kun-yu
+collected_at: 2026-12-26
 raw:
   storage: git
   readonly: true
