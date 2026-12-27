@@ -9,4 +9,6 @@ concerns:
   - PS-4
   - PS-5
   - gc:P-001
-disposition: pending
+disposition: addressed
+response: "A table leaves out each run in turn, recomputes the limit and shows the best single batch, the best replicas and the outcome."
+responded_by: kun-yu

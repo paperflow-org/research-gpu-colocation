@@ -28,6 +28,10 @@ sections:
     title: Results
     kind: results
     from: gc:R-1
+  - id: PS-11
+    title: Speech recognition with CPU threads limited (exploratory)
+    kind: results
+    from: gc:R-4
   - id: PS-6
     title: Dependence on the latency limit (exploratory)
     kind: results

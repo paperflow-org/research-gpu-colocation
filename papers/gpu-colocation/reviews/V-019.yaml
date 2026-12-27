@@ -8,4 +8,6 @@ gist: The claim that the host CPU limited text generation lacks a reported diagn
 concerns:
   - PS-4
   - PS-8
-disposition: pending
+disposition: partly
+response: "The claim is reduced to the two pilot throughputs it rests on and marked as untested. No diagnostic was run for text generation; CPU use per setting is reported for speech recognition."
+responded_by: kun-yu

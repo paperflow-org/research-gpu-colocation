@@ -10,4 +10,6 @@ concerns:
   - PS-1
   - PS-5
   - gc:P-001
-disposition: pending
+disposition: addressed
+response: "The text speaks of estimates and says which intervals exclude one."
+responded_by: kun-yu

@@ -10,4 +10,6 @@ concerns:
   - PS-7
   - PS-10
   - gc:P-005
-disposition: pending
+disposition: addressed
+response: "Arithmetic mean throughput of the winning settings is reported, within the limit and without it."
+responded_by: kun-yu

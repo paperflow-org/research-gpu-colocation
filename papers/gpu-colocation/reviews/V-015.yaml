@@ -10,4 +10,6 @@ concerns:
   - PS-1
   - PS-2
   - gc:H-006
-disposition: pending
+disposition: addressed
+response: "The abstract now says that the prediction was fixed after an L40S pilot that already pointed against it for speech recognition."
+responded_by: kun-yu

@@ -8,4 +8,6 @@ gist: The ASR refutation hinges on replicas failing a p95 gate, but that tail es
 concerns:
   - PS-4
   - gc:P-001
-disposition: pending
+disposition: addressed
+response: "The p95 over the limit is shown for single runs and the outcome with each run left out."
+responded_by: kun-yu

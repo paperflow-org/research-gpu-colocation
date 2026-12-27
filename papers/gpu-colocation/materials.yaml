@@ -26,3 +26,8 @@ items:
   - {ref: gc:P-004, role: evidence, note: "Exploratory: every setting"}
   - {ref: gc:P-005, role: limits, note: "Exploratory: no latency limit, and the range of the busy share"}
   - {ref: gc:R-3, role: evidence}
+  - {ref: gc:D-002, role: method, note: "Exploratory control: CPU threads limited, L40S runs"}
+  - {ref: gc:R-4, role: limits}
+  - {ref: gc:P-006, role: limits, note: "Exploratory: the L40S speech case with threads limited"}
+  - {ref: gc:P-007, role: limits, note: "Exploratory: every setting as run and with threads limited"}
+  - {ref: gc:P-008, role: limits, note: "Exploratory: the speech cases run by run"}

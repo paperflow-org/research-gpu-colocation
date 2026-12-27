@@ -11,4 +11,6 @@ concerns:
   - PS-9
   - PS-6
   - gc:P-003
-disposition: pending
+disposition: addressed
+response: "The discussion says that the busy share depends on the latency limit and on CPU work inside a call, so a low share may not mean room for another process."
+responded_by: kun-yu

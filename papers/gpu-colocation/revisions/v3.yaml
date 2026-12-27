@@ -1,0 +1,108 @@
+schema_version: "1.0"
+version: v3
+from: v2
+items:
+  - id: A-1
+    comments:
+      - V-013
+      - V-014
+    reason: Replicas of the speech model missed the limit largely because their CPU
+      threads competed; add a control with limited threads and rewrite the
+      claims around it
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - gc:D-002
+      - gc:P-006
+      - gc:P-007
+      - gc:R-4
+      - gc:R-1
+      - gc:R-2
+      - gc:R-3
+      - gc:H-006
+      - PS-11
+      - PS-1
+      - PS-4
+      - PS-7
+      - PS-8
+      - PS-9
+  - id: A-2
+    comments:
+      - V-012
+      - V-017
+      - V-022
+    reason: Show how much the speech cases depend on single runs
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - gc:P-008
+      - gc:R-4
+      - PS-11
+  - id: A-3
+    comments:
+      - V-020
+    reason: Report arithmetic mean throughput beside the ratios
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - gc:P-005
+      - gc:R-1
+      - gc:R-3
+  - id: A-4
+    comments:
+      - V-021
+    reason: Describe software, precision, decoding and what a call covers
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - PS-4
+  - id: A-5
+    comments:
+      - V-018
+    reason: Describe the inputs and how they are split across processes
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - PS-4
+  - id: A-6
+    comments:
+      - V-019
+    reason: Reduce the statement about the host CPU and text generation to what was
+      observed
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - PS-8
+  - id: A-7
+    comments:
+      - V-015
+    reason: Say in the abstract that the prediction followed a pilot
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - PS-1
+  - id: A-8
+    comments:
+      - V-016
+    reason: Call the gains estimates and say which intervals exclude one
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - PS-1
+  - id: A-9
+    comments: []
+    reason: Move figure labels clear of lines and markers
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - gc:P-001
+      - gc:P-004

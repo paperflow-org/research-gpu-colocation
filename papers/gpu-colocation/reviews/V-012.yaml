@@ -11,4 +11,6 @@ concerns:
   - PS-4
   - gc:H-006
   - gc:P-004
-disposition: pending
+disposition: addressed
+response: "Both speech cases are now shown run by run and with each run left out, with the p95 over the limit of the setting that could turn the case in each run alone. A zero still has no interval, as the methods say."
+responded_by: kun-yu
