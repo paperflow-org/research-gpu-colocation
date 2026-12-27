@@ -39,7 +39,7 @@ def main(argv=None):
                          "flip_ratio": rg.p95(settings[flip]["latencies"]) / alone["limit_s"] if flip else "",
                          "single": f"1x{alone['batch']}", "multi": alone["multi"], "g": alone["g"],
                          "without_single": f"1x{without['batch']}", "without_multi": without["multi"],
-                         "without_g": without["g"], "without_kind": without["kind"], "without_outcome": without["outcome"]})
+                         "without_g": without["g"], "without_outcome": without["outcome"]})
     rg.write(args.root / "products/P-008/data.csv", rows)
     print(f"wrote {len(rows)} rows")
 
