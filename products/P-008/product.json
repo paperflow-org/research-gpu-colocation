@@ -1,0 +1,137 @@
+{
+  "id": "P-008",
+  "schema_version": "1.0",
+  "kind": "table",
+  "title": "Speech recognition cases run by run (exploratory)",
+  "question": "How much do the speech recognition cases depend on single runs?",
+  "purpose": "context",
+  "answers": [
+    "Q-008"
+  ],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-001",
+      "sha256": "77a537edf129474127a40315a5b733611a94ca2d387ee0054265255e887e6371"
+    },
+    {
+      "ref": "D-002",
+      "sha256": "caf6a0b225b091f956d2084e42586d5eaf9436d8804d6a49e9dd34b0ecba2553"
+    }
+  ],
+  "rules": [
+    {
+      "name": "replica-gain",
+      "version": 1,
+      "sha256": "ad07affb6a6565347270c8d41fe250a647918e9dd9428fb0e71826a4d636906e"
+    }
+  ],
+  "code": {
+    "path": "tools/analysis/robustness.py",
+    "commit": "673cb2e",
+    "sha256": "69a03dab11fc521a5fdd79dc813461ca05cc71ce08ddf1763a04cef37e28e32b"
+  },
+  "params": {},
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "4c3087fc361af6da0821828310f44e2be62952032ff3fca226187244378b137d"
+    }
+  ],
+  "key": [
+    "gpu",
+    "threads",
+    "run"
+  ],
+  "columns": [
+    {
+      "name": "gpu",
+      "type": "string",
+      "role": "key",
+      "label": "GPU"
+    },
+    {
+      "name": "threads",
+      "type": "string",
+      "role": "key",
+      "label": "CPU threads"
+    },
+    {
+      "name": "run",
+      "type": "int",
+      "role": "key",
+      "label": "Run"
+    },
+    {
+      "name": "flip",
+      "type": "string",
+      "role": "label",
+      "label": "Fast replicas nearest the limit"
+    },
+    {
+      "name": "flip_ratio",
+      "type": "float",
+      "role": "measure",
+      "label": "Its p95 over limit, run alone",
+      "format": "0.00"
+    },
+    {
+      "name": "single",
+      "type": "string",
+      "role": "label",
+      "label": "Alone: single"
+    },
+    {
+      "name": "multi",
+      "type": "string",
+      "role": "label",
+      "label": "Alone: replicas"
+    },
+    {
+      "name": "g",
+      "type": "float",
+      "role": "measure",
+      "label": "Alone: G",
+      "format": "0.00"
+    },
+    {
+      "name": "without_single",
+      "type": "string",
+      "role": "label",
+      "label": "Without run: single"
+    },
+    {
+      "name": "without_multi",
+      "type": "string",
+      "role": "label",
+      "label": "Without run: replicas"
+    },
+    {
+      "name": "without_g",
+      "type": "float",
+      "role": "measure",
+      "label": "Without run: G",
+      "format": "0.00"
+    },
+    {
+      "name": "without_outcome",
+      "type": "string",
+      "role": "label",
+      "label": "Without run: outcome"
+    }
+  ],
+  "limits": [
+    {
+      "severity": "warn",
+      "text": "Exploratory, chosen after the review. A run alone has no confidence interval."
+    },
+    {
+      "severity": "info",
+      "text": "The fast replicas are the setting with several processes at least 1.2 times as fast as the best single instance that comes nearest the limit; none for H200 as run."
+    }
+  ],
+  "status": "ok",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-27"
+}

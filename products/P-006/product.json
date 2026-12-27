@@ -1,0 +1,145 @@
+{
+  "id": "P-006",
+  "schema_version": "1.0",
+  "kind": "table",
+  "title": "Speech recognition on L40S with CPU threads limited (exploratory)",
+  "question": "Does the speech recognition case change when each process of an n-process setting is limited to 16/n CPU threads?",
+  "purpose": "context",
+  "answers": [
+    "Q-008"
+  ],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-001",
+      "sha256": "77a537edf129474127a40315a5b733611a94ca2d387ee0054265255e887e6371"
+    },
+    {
+      "ref": "D-002",
+      "sha256": "caf6a0b225b091f956d2084e42586d5eaf9436d8804d6a49e9dd34b0ecba2553"
+    }
+  ],
+  "rules": [
+    {
+      "name": "replica-gain",
+      "version": 1,
+      "sha256": "ad07affb6a6565347270c8d41fe250a647918e9dd9428fb0e71826a4d636906e"
+    }
+  ],
+  "code": {
+    "path": "tools/analysis/thread_check.py",
+    "commit": "864340a",
+    "sha256": "3cebb1ccb1a32440ce421caa6165adae681056a1530e16758407de168c9310c4"
+  },
+  "params": {},
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "8036fc0994d12711ac952b25fe8ad0a2c2dc5c693590d15d4331d4978071f244"
+    }
+  ],
+  "key": [
+    "gpu",
+    "threads"
+  ],
+  "columns": [
+    {
+      "name": "gpu",
+      "type": "string",
+      "role": "key",
+      "label": "GPU"
+    },
+    {
+      "name": "threads",
+      "type": "string",
+      "role": "key",
+      "label": "CPU threads"
+    },
+    {
+      "name": "limit_s",
+      "type": "float",
+      "role": "measure",
+      "label": "Latency limit (s)",
+      "format": "0.000"
+    },
+    {
+      "name": "batch",
+      "type": "int",
+      "role": "label",
+      "label": "Single: batch"
+    },
+    {
+      "name": "s",
+      "type": "float",
+      "role": "measure",
+      "label": "Busy share s",
+      "format": "0.000"
+    },
+    {
+      "name": "kind",
+      "type": "string",
+      "role": "label",
+      "label": "Case"
+    },
+    {
+      "name": "multi",
+      "type": "string",
+      "role": "label",
+      "label": "Best replicas within limit"
+    },
+    {
+      "name": "g",
+      "type": "float",
+      "role": "measure",
+      "label": "G",
+      "format": "0.000"
+    },
+    {
+      "name": "g_low",
+      "type": "float",
+      "role": "measure",
+      "label": "G low",
+      "format": "0.000"
+    },
+    {
+      "name": "g_high",
+      "type": "float",
+      "role": "measure",
+      "label": "G high",
+      "format": "0.000"
+    },
+    {
+      "name": "outcome",
+      "type": "string",
+      "role": "label",
+      "label": "Outcome"
+    },
+    {
+      "name": "nearest",
+      "type": "string",
+      "role": "label",
+      "label": "Replicas nearest the limit"
+    },
+    {
+      "name": "nearest_ratio",
+      "type": "float",
+      "role": "measure",
+      "label": "Its p95 over the limit",
+      "format": "0.00"
+    }
+  ],
+  "limits": [
+    {
+      "severity": "warn",
+      "text": "Exploratory: a control chosen after the data and the review. It does not change the recorded verdict."
+    },
+    {
+      "severity": "warn",
+      "text": "Only L40S. The H200 runs of D-002 had not run when this was built."
+    }
+  ],
+  "status": "ok",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-27"
+}

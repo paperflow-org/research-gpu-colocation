@@ -24,15 +24,15 @@
   ],
   "code": {
     "path": "tools/analysis/setting_tables.py",
-    "commit": "ce6cbba",
-    "sha256": "7be1af4216514a491c336e30dd3e574bb54fcd3395ee78ca1060d4a67f35cf39"
+    "commit": "864340a",
+    "sha256": "1d479bf761f2fd49a09601c14caeb52fe8576ac54773636ffc8fc5fda6c15614"
   },
   "params": {},
   "outputs": [
     {
       "role": "data",
       "path": "data.csv",
-      "sha256": "e0c41fd0fcf8693cb2b3d0491715495b6c8d739c8e2c4775bfe1c95f97c46bf8"
+      "sha256": "9af22c5272776bdc0218e6a19b1c0faa79189feb956fbe608e170e399eb9cbdc"
     }
   ],
   "key": [
@@ -63,6 +63,20 @@
       "type": "string",
       "role": "label",
       "label": "Best replicas, no limit"
+    },
+    {
+      "name": "single_items_per_s",
+      "type": "float",
+      "role": "measure",
+      "label": "Single: samples/s",
+      "format": "0.0"
+    },
+    {
+      "name": "multi_items_per_s",
+      "type": "float",
+      "role": "measure",
+      "label": "Replicas: samples/s",
+      "format": "0.0"
     },
     {
       "name": "g",
@@ -112,5 +126,5 @@
   ],
   "status": "ok",
   "built_by": "kun-yu",
-  "built_at": "2026-12-25"
+  "built_at": "2026-12-27"
 }

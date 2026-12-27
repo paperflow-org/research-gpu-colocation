@@ -1,0 +1,120 @@
+{
+  "id": "P-007",
+  "schema_version": "1.0",
+  "kind": "table",
+  "title": "Speech recognition on L40S: every setting, as run and with threads limited (exploratory)",
+  "question": "How do throughput, latency and CPU use of every setting change with the thread limit?",
+  "purpose": "context",
+  "answers": [
+    "Q-008"
+  ],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-001",
+      "sha256": "77a537edf129474127a40315a5b733611a94ca2d387ee0054265255e887e6371"
+    },
+    {
+      "ref": "D-002",
+      "sha256": "caf6a0b225b091f956d2084e42586d5eaf9436d8804d6a49e9dd34b0ecba2553"
+    }
+  ],
+  "rules": [
+    {
+      "name": "replica-gain",
+      "version": 1,
+      "sha256": "ad07affb6a6565347270c8d41fe250a647918e9dd9428fb0e71826a4d636906e"
+    }
+  ],
+  "code": {
+    "path": "tools/analysis/thread_check.py",
+    "commit": "864340a",
+    "sha256": "3cebb1ccb1a32440ce421caa6165adae681056a1530e16758407de168c9310c4"
+  },
+  "params": {},
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "9eb669bc1d2cee5aa811f38e4c2b09fe0d81132ce95e95052cbe81d7e859bcbd"
+    },
+    {
+      "role": "chart",
+      "path": "threads.svg",
+      "sha256": "f3d6ab8546dc1014f0456c17dfde05fac3ae9b6e946ef24cf8e575188c0d3ce2"
+    }
+  ],
+  "key": [
+    "gpu",
+    "setting"
+  ],
+  "columns": [
+    {
+      "name": "gpu",
+      "type": "string",
+      "role": "key",
+      "label": "GPU"
+    },
+    {
+      "name": "setting",
+      "type": "string",
+      "role": "key",
+      "label": "Setting (processes x batch)"
+    },
+    {
+      "name": "items_per_s_default",
+      "type": "float",
+      "role": "measure",
+      "label": "Samples/s, as run",
+      "format": "0.0"
+    },
+    {
+      "name": "items_per_s_limited",
+      "type": "float",
+      "role": "measure",
+      "label": "Samples/s, limited",
+      "format": "0.0"
+    },
+    {
+      "name": "p95_over_limit_default",
+      "type": "float",
+      "role": "measure",
+      "label": "p95 over limit, as run",
+      "format": "0.00"
+    },
+    {
+      "name": "p95_over_limit_limited",
+      "type": "float",
+      "role": "measure",
+      "label": "p95 over limit, limited",
+      "format": "0.00"
+    },
+    {
+      "name": "cores_default",
+      "type": "float",
+      "role": "measure",
+      "label": "CPU cores busy, as run",
+      "format": "0.0"
+    },
+    {
+      "name": "cores_limited",
+      "type": "float",
+      "role": "measure",
+      "label": "CPU cores busy, limited",
+      "format": "0.0"
+    }
+  ],
+  "limits": [
+    {
+      "severity": "warn",
+      "text": "Exploratory, L40S only. The limit is 1.5 times the p95 of 1x1 of the same runs."
+    },
+    {
+      "severity": "info",
+      "text": "CPU cores busy is the CPU time of the serving loop over its wall time, summed over the processes of a setting; the job had 16 cores."
+    }
+  ],
+  "status": "ok",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-27"
+}

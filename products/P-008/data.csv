@@ -1,0 +1,16 @@
+gpu,threads,run,flip,flip_ratio,single,multi,g,without_single,without_multi,without_g,without_outcome
+l40s,default,1,2x4,1.558323,1x4,none,0.000000,1x4,none,0.000000,refutes
+l40s,default,2,2x4,1.395921,1x8,none,0.000000,1x4,none,0.000000,refutes
+l40s,default,3,2x4,1.515492,1x4,none,0.000000,1x4,none,0.000000,refutes
+l40s,default,4,2x4,1.596900,1x4,none,0.000000,1x4,none,0.000000,refutes
+l40s,default,5,2x4,1.552154,1x4,none,0.000000,1x4,none,0.000000,refutes
+h200,default,1,none,,1x16,2x1,0.136989,1x16,none,0.000000,refutes
+h200,default,2,none,,1x16,none,0.000000,1x16,2x1,0.136719,refutes
+h200,default,3,none,,1x16,2x1,0.139451,1x16,none,0.000000,refutes
+h200,default,4,none,,1x16,none,0.000000,1x16,none,0.000000,refutes
+h200,default,5,none,,1x16,none,0.000000,1x16,none,0.000000,refutes
+l40s,limited,1,2x4,1.046413,1x4,2x2,0.999789,1x4,2x2,1.023218,refutes
+l40s,limited,2,2x4,1.024921,1x8,2x2,0.644554,1x4,2x2,1.022106,refutes
+l40s,limited,3,2x4,1.046417,1x4,2x2,1.067214,1x8,2x2,0.645896,not_predicted
+l40s,limited,4,2x4,1.018705,1x8,2x2,0.653306,1x4,2x2,1.016234,refutes
+l40s,limited,5,2x4,0.984346,1x4,2x4,1.637783,1x4,2x2,1.024332,refutes
