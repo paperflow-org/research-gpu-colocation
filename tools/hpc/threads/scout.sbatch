@@ -26,7 +26,7 @@ while pending; do
     { [ -n "$now" ] && [ "$now" != "${at[$n]}" ]; } || continue
     echo "$(date -Is) $n rebooted: $now"
     if ! sbatch --wait -J coloc-cuinit -p sharing --nodelist="$n" --gres=gpu:rtx6000:1 -c 2 --mem=8G -t 00:05:00 \
-         -o "$W/out/smoke/cuinit-$n-%j.log" --wrap "$PY -c 'import ctypes, sys; sys.exit(1 if ctypes.CDLL(\"libcuda.so.1\").cuInit(0) else 0)'"; then
+         -o "$W/out/smoke/cuinit-$n-%j.log" --wrap "module load python/3.13.5 && $PY -c 'import ctypes, sys; sys.exit(1 if ctypes.CDLL(\"libcuda.so.1\").cuInit(0) else 0)'"; then
       echo "$(date -Is) $n still fails"; at[$n]=$now; continue
     fi
     pending || break
