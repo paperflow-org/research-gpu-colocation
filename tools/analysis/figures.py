@@ -96,32 +96,43 @@ def latency_throughput():
 
 
 def threads():
-    """Speech recognition on L40S: every setting as run, and with the CPU threads of each process limited."""
-    rows = [r for r in table("P-007") if r["gpu"] == "l40s"]
-    fig, ax = plt.subplots(figsize=(6.4, 3.9))
-    ax.axvline(1, color=INK, lw=1, ls=":")
-    single = [r for r in rows if r["setting"].startswith("1x")]
-    ax.plot([float(r["p95_over_limit_limited"]) for r in single], [float(r["items_per_s_limited"]) for r in single], "o",
-            color=ONE, ms=6, label="one process")
-    for i, r in enumerate(r for r in rows if not r["setting"].startswith("1x")):
-        x = [float(r["p95_over_limit_default"]), float(r["p95_over_limit_limited"])]
-        y = [float(r["items_per_s_default"]), float(r["items_per_s_limited"])]
-        ax.plot(x, y, color="#bbbbbb", lw=1, zorder=1)
-        ax.plot(x[0], y[0], "^", ms=6, mfc="white", mec=MANY, mew=1.4, label="several processes, as run" if i == 0 else None)
-        ax.plot(x[1], y[1], "^", ms=6, color=MANY, label="several processes, threads limited" if i == 0 else None)
-        offset = {"2x1": (-12, 2), "2x2": (-12, 3), "2x4": (-12, 3), "4x1": (13, -2), "8x1": (13, -4)}.get(r["setting"], (13, -3))
-        ax.annotate(r["setting"], (x[1], y[1]), xytext=offset, textcoords="offset points", ha="center", fontsize=7)
-    for r in single:
-        if r["setting"] in ("1x4", "1x8"):
-            ax.annotate(r["setting"], (float(r["p95_over_limit_limited"]), float(r["items_per_s_limited"])),
-                        xytext=(12, -9), textcoords="offset points", ha="center", fontsize=7, color=ONE)
-    ax.set_xscale("log")
-    ax.set_xticks([0.7, 1, 1.5, 2, 3], ["0.7", "1", "1.5", "2", "3"])
-    ax.minorticks_off()
-    ax.set_ylim(bottom=0)
-    ax.set(xlabel="p95 latency over the limit (log scale); right of the dotted line is over the limit",
-           ylabel="Samples per second")
-    ax.legend(loc="upper left", bbox_to_anchor=(0, 1.16), ncol=3, fontsize=8)
+    """Speech recognition on L40S and A5000: every setting as run, and with the CPU threads of each process limited."""
+    fig, axes = plt.subplots(2, 1, figsize=(6.4, 7.2), sharex=True)
+    offsets = {"l40s": {"2x1": (-12, 2), "2x2": (-12, 3), "2x4": (-12, 3), "4x1": (13, -2), "8x1": (13, -4)},
+               "a5000": {"2x1": (-13, -1), "2x2": (-20, 5), "2x4": (-13, 2), "4x2": (-13, 3), "8x1": (13, -6)}}
+    for ax, (card, title) in zip(axes, (("l40s", "L40S"), ("a5000", "RTX A5000"))):
+        ax.axvline(1, color=INK, lw=1, ls=":")
+        seen = set()
+        for r in (r for r in table("P-007") if r["gpu"] == card):
+            one = r["setting"].startswith("1x")
+            color, marker, who = (ONE, "o", "one process") if one else (MANY, "^", "several processes")
+            x = [float(r["p95_over_limit_default"]), float(r["p95_over_limit_limited"])]
+            y = [float(r["items_per_s_default"]), float(r["items_per_s_limited"])]
+            ax.plot(x, y, color="#bbbbbb", lw=1, zorder=1)
+            ax.plot(x[0], y[0], marker, ms=6, mfc="white", mec=color, mew=1.4, zorder=2,
+                    label=None if who in seen else f"{who}, as run")
+            ax.plot(x[1], y[1], marker, ms=6, color=color, zorder=3,
+                    label=None if who in seen else f"{who}, threads limited")
+            seen.add(who)
+            label = r["setting"]
+            if card == "a5000":  # 2x2 and 4x1 sit on one another there
+                label = {"2x2": "2x2, 4x1", "4x1": None}.get(label, label)
+            if not one and label:
+                ax.annotate(label, (x[1], y[1]), xytext=offsets[card].get(r["setting"], (13, -3)),
+                            textcoords="offset points", ha="center", fontsize=7)
+            elif one and label in ("1x2", "1x4", "1x8"):
+                ax.annotate(label, (x[1], y[1]), xytext=(14, -2) if (card, label) == ("a5000", "1x8") else (12, -9),
+                            textcoords="offset points", ha="center", fontsize=7, color=ONE)
+        ax.set_xscale("log")
+        ax.set_xticks([0.7, 1, 1.5, 2, 3], ["0.7", "1", "1.5", "2", "3"])
+        ax.minorticks_off()
+        ax.set_ylim(bottom=0)
+        ax.set_title(title, fontsize=9)
+        ax.set_ylabel("Samples per second")
+    axes[1].set_xlabel("p95 latency over the limit (log scale); right of the dotted line is over the limit")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.0), fontsize=8)
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
     save(fig, "P-007", "threads")
 
 
