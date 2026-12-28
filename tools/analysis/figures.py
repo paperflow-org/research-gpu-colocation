@@ -97,7 +97,7 @@ def latency_throughput():
 
 def threads():
     """Speech recognition on L40S: every setting as run, and with the CPU threads of each process limited."""
-    rows = table("P-007")
+    rows = [r for r in table("P-007") if r["gpu"] == "l40s"]
     fig, ax = plt.subplots(figsize=(6.4, 3.9))
     ax.axvline(1, color=INK, lw=1, ls=":")
     single = [r for r in rows if r["setting"].startswith("1x")]

@@ -28,14 +28,19 @@ def main(argv=None):
     args = ap.parse_args(argv)
     p = rg.params(args.root)
     rows = []
-    for card, threads, dataset in (("l40s", "default", "D-001"), ("h200", "default", "D-001"), ("l40s", "limited", "D-002")):
-        runs = tc.load(args.root / "data" / dataset, card, p)
+    for case_name, card, threads, raw in (
+            ("l40s", "l40s", "default", "data/D-001/raw"), ("h200", "h200", "default", "data/D-001/raw"),
+            ("l40s", "l40s", "limited", "data/D-002/raw"), ("h200-short", "h200", "default", "data/D-003/raw/default"),
+            ("h200-short", "h200", "limited", "data/D-003/raw/limited")):
+        if not (args.root / raw).exists():
+            continue
+        runs = tc.load(args.root / raw, card, p)
         flip = flip_setting(runs, rg.judge(runs, p), p)
         for rep, (_, settings) in runs.items():
             # one run alone: the same computations on two copies of it, so that the spread is zero
             alone = rg.judge({0: runs[rep], 1: runs[rep]}, p)
             without = rg.judge({r: v for r, v in runs.items() if r != rep}, p)
-            rows.append({"gpu": card, "threads": threads, "run": rep, "flip": flip or "none",
+            rows.append({"gpu": case_name, "threads": threads, "run": rep, "flip": flip or "none",
                          "flip_ratio": rg.p95(settings[flip]["latencies"]) / alone["limit_s"] if flip else "",
                          "single": f"1x{alone['batch']}", "multi": alone["multi"], "g": alone["g"],
                          "without_single": f"1x{without['batch']}", "without_multi": without["multi"],
