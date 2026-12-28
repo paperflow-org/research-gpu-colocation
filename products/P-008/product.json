@@ -17,6 +17,10 @@
     {
       "ref": "D-002",
       "sha256": "caf6a0b225b091f956d2084e42586d5eaf9436d8804d6a49e9dd34b0ecba2553"
+    },
+    {
+      "ref": "D-003",
+      "sha256": "ddd4e0383f31de6f396bb4ecdcdb04d0d45d546f18866c9c56d5c0535d823377"
     }
   ],
   "rules": [
@@ -28,15 +32,15 @@
   ],
   "code": {
     "path": "tools/analysis/robustness.py",
-    "commit": "673cb2e",
-    "sha256": "69a03dab11fc521a5fdd79dc813461ca05cc71ce08ddf1763a04cef37e28e32b"
+    "commit": "75d1880",
+    "sha256": "82c398f895352a0d666acf76c390337874a8b7c905342d709d59fc8f40d7e082"
   },
   "params": {},
   "outputs": [
     {
       "role": "data",
       "path": "data.csv",
-      "sha256": "4c3087fc361af6da0821828310f44e2be62952032ff3fca226187244378b137d"
+      "sha256": "1e36e4d0c3b2853aab7ac8bd33e470c18f2f0994b24e2d0f0263e249ce0f4bcc"
     }
   ],
   "key": [
@@ -133,5 +137,5 @@
   ],
   "status": "ok",
   "built_by": "kun-yu",
-  "built_at": "2026-12-27"
+  "built_at": "2026-12-28"
 }
