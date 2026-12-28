@@ -9,7 +9,7 @@
 #SBATCH --gres=gpu:a5000:1
 #SBATCH -c 16
 #SBATCH --mem=96G
-#SBATCH -t 00:35:00
+#SBATCH -t 00:59:00
 set -uo pipefail
 R=${HPC_ROOT:?}; export W=$R/research-gpu-colocation; MODEL=asr; CARD=${CARD:-a5000}; REP=${REP:?}; ARM=${ARM:?}
 case $ARM in default|limited) ;; *) echo "ARM is default or limited"; exit 2 ;; esac
