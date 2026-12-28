@@ -1,0 +1,15 @@
+id: D-004
+schema_version: "1.0"
+title: RTX PRO 6000 speech recognition runs, default and limited CPU threads
+status: active
+derived_from: []
+method:
+  protocol: method.md
+  cites: []
+  collect: "tools/hpc/threads/drive-pair.sbatch and pair.sbatch on Explorer"
+runs: runs.csv
+raw:
+  storage: git
+  readonly: true
+manifest: manifest.json
+tables: []

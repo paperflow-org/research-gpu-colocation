@@ -1,5 +1,6 @@
 #!/bin/bash
-# GPU job: one speech recognition run on a second card of `sharing` (CARD, an RTX A5000 unless set), with the CPU
+# GPU job: one speech recognition run on a further card of `sharing` (CARD, an RTX A5000 unless set; pro6000 with
+# --gres=gpu:rtx6000:1 for the RTX PRO 6000), with the CPU
 # threads of each process either left as in the runs of data/D-001 (ARM=default) or limited to 16/n for a setting with n
 # processes (ARM=limited). D-001 has no run on this card, so both arms are collected on it and compared with each other.
 # Otherwise it is tools/hpc/threads/total.sbatch; worker.py and summarize.py are the same files.
@@ -19,7 +20,7 @@ export HF_HOME=$W/hf-cache HF_HUB_OFFLINE=1 CLOSED_S=0 OPEN_S=0 TOTAL=256
 PY=$R/venvs/colocation/bin/python
 UUID=$(nvidia-smi -i "${CUDA_VISIBLE_DEVICES%%,*}" --query-gpu=uuid --format=csv,noheader)
 GPU=$(nvidia-smi -i "$UUID" --query-gpu=name --format=csv,noheader)
-case "${GPU,,}" in *"$CARD"*) ;; *) echo "asked for $CARD, got $GPU"; exit 4 ;; esac
+G=${GPU,,}; case "${G// /}" in *"$CARD"*) ;; *) echo "asked for $CARD, got $GPU"; exit 4 ;; esac
 
 kind=pair-$ARM; [ -n "${SETTINGS:-}" ] && kind=smoke
 O=$W/out/$kind/$CARD-$MODEL-r$REP-$SLURM_JOB_ID; mkdir -p "$O"
