@@ -1,6 +1,6 @@
 id: D-004
 schema_version: "1.0"
-title: RTX PRO 6000 speech recognition runs, default and limited CPU threads
+title: L40 speech recognition runs, default and limited CPU threads
 status: active
 derived_from: []
 method:
