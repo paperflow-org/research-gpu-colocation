@@ -1,6 +1,6 @@
 #!/bin/bash
-# GPU job: one speech recognition run on a further card of `sharing` (CARD, an RTX A5000 unless set; l40 with
-# --gres=gpu:l40:1 for the L40), with the CPU
+# GPU job: one speech recognition run on a further card of `sharing` (CARD, an RTX A5000 unless set; a6000 with
+# --gres=gpu:a6000:1 for the RTX A6000), with the CPU
 # threads of each process either left as in the runs of data/D-001 (ARM=default) or limited to 16/n for a setting with n
 # processes (ARM=limited). D-001 has no run on this card, so both arms are collected on it and compared with each other.
 # Otherwise it is tools/hpc/threads/total.sbatch; worker.py and summarize.py are the same files.
