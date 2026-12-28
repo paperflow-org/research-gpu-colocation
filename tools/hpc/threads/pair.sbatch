@@ -1,17 +1,17 @@
 #!/bin/bash
-# GPU job: one H200 speech recognition run in gpu-short, with the CPU threads of each process either left as in the runs
-# of data/D-001 (ARM=default) or limited to 16/n for a setting with n processes (ARM=limited). The H200 nodes of
-# gpu-short hold another card and host than the H200 runs of D-001, so both arms are collected there and compared with
-# each other. Otherwise it is tools/hpc/threads/total.sbatch; worker.py and summarize.py are the same files.
+# GPU job: one speech recognition run on a second card of `sharing` (CARD, an RTX A5000 unless set), with the CPU
+# threads of each process either left as in the runs of data/D-001 (ARM=default) or limited to 16/n for a setting with n
+# processes (ARM=limited). D-001 has no run on this card, so both arms are collected on it and compared with each other.
+# Otherwise it is tools/hpc/threads/total.sbatch; worker.py and summarize.py are the same files.
 # REP = the repeat, 1 to 5. SETTINGS="1x4,2x1" runs only those, into out/smoke, which is never study data.
 #SBATCH -J coloc-pair
-#SBATCH -p gpu-short
-#SBATCH --gres=gpu:h200:1
+#SBATCH -p sharing
+#SBATCH --gres=gpu:a5000:1
 #SBATCH -c 16
 #SBATCH --mem=96G
 #SBATCH -t 00:35:00
 set -uo pipefail
-R=${HPC_ROOT:?}; export W=$R/research-gpu-colocation; MODEL=asr; CARD=h200; REP=${REP:?}; ARM=${ARM:?}
+R=${HPC_ROOT:?}; export W=$R/research-gpu-colocation; MODEL=asr; CARD=${CARD:-a5000}; REP=${REP:?}; ARM=${ARM:?}
 case $ARM in default|limited) ;; *) echo "ARM is default or limited"; exit 2 ;; esac
 CODE=${CODE:-$W/threads}
 module load python/3.13.5
@@ -21,7 +21,7 @@ UUID=$(nvidia-smi -i "${CUDA_VISIBLE_DEVICES%%,*}" --query-gpu=uuid --format=csv
 GPU=$(nvidia-smi -i "$UUID" --query-gpu=name --format=csv,noheader)
 case "${GPU,,}" in *"$CARD"*) ;; *) echo "asked for $CARD, got $GPU"; exit 4 ;; esac
 
-kind=short-$ARM; [ -n "${SETTINGS:-}" ] && kind=smoke
+kind=pair-$ARM; [ -n "${SETTINGS:-}" ] && kind=smoke
 O=$W/out/$kind/$CARD-$MODEL-r$REP-$SLURM_JOB_ID; mkdir -p "$O"
 all=1x1,1x2,1x4,1x8,1x16,1x32,2x1,2x2,2x4,2x8,2x16,4x1,4x2,8x1
 order=$("$PY" -c 'import random, sys; s = sys.argv[1].split(","); random.Random(int(sys.argv[2])).shuffle(s); print(*s)' "${SETTINGS:-$all}" "$REP")
@@ -32,7 +32,7 @@ order=$("$PY" -c 'import random, sys; s = sys.argv[1].split(","); random.Random(
   echo "arm $ARM"
   nvidia-smi -i "$UUID" --query-gpu=name,driver_version,memory.total,memory.used --format=csv,noheader
   "$PY" -c 'import sys, torch, transformers, diffusers; print("python", sys.version.split()[0], "torch", torch.__version__, "transformers", transformers.__version__, "diffusers", diffusers.__version__)'
-  (cd "$CODE" && sha256sum total.sbatch worker.py summarize.py)
+  (cd "$CODE" && sha256sum total.sbatch pair.sbatch worker.py summarize.py)
   # what the runs of D-001 had: whatever the job environment sets, and torch's own default
   echo "job environment: $(env | grep -E '_NUM_THREADS=' | sort | tr '\n' ' ')"
   "$PY" -c 'import os, torch; print("default torch threads", torch.get_num_threads(), "cores visible", len(os.sched_getaffinity(0)))'

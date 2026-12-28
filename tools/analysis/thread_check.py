@@ -5,10 +5,9 @@ Exploratory: not part of the rule. Writes products/P-006/data.csv (one row per c
 rule replica-gain computes it, and the setting with several processes nearest the limit) and products/P-007/data.csv
 (one row per card and setting: throughput, p95 over the limit and CPU cores busy, both ways). Standard library only.
 
-L40S is compared across D-001 and D-002. "h200-short" is the H200 of the gpu-short partition, another card and host than
-the H200 of D-001, with both thread settings from D-003.
+L40S is compared across D-001 and D-002. A5000 is a card D-001 has no run on, with both thread settings from D-003.
 
-usage: thread_check.py [--root <study root>] [--cards <l40s|h200-short> ...]
+usage: thread_check.py [--root <study root>] [--cards <l40s|a5000> ...]
 """
 import argparse, json, statistics
 from pathlib import Path
@@ -17,7 +16,7 @@ import replica_gain as rg
 
 # case: the card in the run names, then the raw folder with default threads and the one with limited threads
 SOURCES = {"l40s": ("l40s", "data/D-001/raw", "data/D-002/raw"),
-           "h200-short": ("h200", "data/D-003/raw/default", "data/D-003/raw/limited")}
+           "a5000": ("a5000", "data/D-003/raw/default", "data/D-003/raw/limited")}
 
 
 def load(raw, card, p):

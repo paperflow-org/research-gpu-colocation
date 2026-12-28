@@ -30,4 +30,4 @@ The five L40S runs were complete on 2026-12-26. The five H200 runs were still wa
 
 ## Added on 2026-12-27: H200 moved to gpu-short
 
-No H200 run of this dataset started in `sharing`; the queued jobs were cancelled and the H200 control is collected as [D-003](../D-003/method.md). This dataset holds the L40S runs only.
+No H200 run of this dataset started in `sharing`; the queued jobs were cancelled. This dataset holds the L40S runs only. No H200 control run has started in either partition; the control on a second card is [D-003](../D-003/method.md), on an RTX A5000.
