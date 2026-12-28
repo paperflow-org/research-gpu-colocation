@@ -4,7 +4,7 @@ The control of [D-002](../D-002/method.md) on an RTX PRO 6000 Blackwell (`rtx600
 
 ## The card and the node
 
-96 GB. Of the three nodes with this card, CUDA failed to initialise on d4075 and d4078 (`cuInit` returns 999 and `nvidia-smi` asks for a reboot), so the runs are asked of d4074.
+96 GB. Of the three nodes with this card, CUDA failed to initialise on d4075 and d4078 (`cuInit` returns 999 and `nvidia-smi` asks for a reboot), so the runs are asked of d4074. If one of the two failing nodes is rebooted and passes a CUDA check before any run has started, [scout.sbatch](../../tools/hpc/threads/scout.sbatch) moves all of them there. Every run of both arms goes to one node.
 
 ## Two arms on the same card
 
