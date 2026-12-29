@@ -1,0 +1,15 @@
+id: D-005
+schema_version: "1.0"
+title: L40S speech recognition runs, default and limited CPU threads interleaved on one node
+status: active
+derived_from: []
+method:
+  protocol: method.md
+  cites: []
+  collect: "tools/hpc/threads/drive-pair.sbatch and pair.sbatch on Explorer"
+runs: runs.csv
+raw:
+  storage: git
+  readonly: true
+manifest: manifest.json
+tables: []
