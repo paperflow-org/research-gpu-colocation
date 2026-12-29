@@ -96,11 +96,12 @@ def latency_throughput():
 
 
 def threads():
-    """Speech recognition on L40S and A5000: every setting as run, and with the CPU threads of each process limited."""
-    fig, axes = plt.subplots(2, 1, figsize=(6.4, 7.2), sharex=True)
+    """Speech recognition on L40S, A5000 and A6000: every setting as run, and with the CPU threads of each process limited."""
+    fig, axes = plt.subplots(3, 1, figsize=(6.4, 9), sharex=True)
     offsets = {"l40s": {"2x1": (-12, 2), "2x2": (-12, 3), "2x4": (-12, 3), "4x1": (13, -2), "8x1": (13, -4)},
-               "a5000": {"2x1": (-13, -1), "2x2": (-20, 5), "2x4": (-13, 2), "4x2": (-13, 3), "8x1": (13, -6)}}
-    for ax, (card, title) in zip(axes, (("l40s", "L40S"), ("a5000", "RTX A5000"))):
+               "a5000": {"2x1": (-13, -1), "2x2": (-20, 5), "2x4": (-13, 2), "4x2": (-13, 3), "8x1": (13, -6)},
+               "a6000": {"2x1": (-13, 2), "2x2": (-13, 2), "2x4": (-13, 3), "4x1": (-12, 4), "4x2": (13, -4), "8x1": (13, -6)}}
+    for ax, (card, title) in zip(axes, (("l40s", "L40S"), ("a5000", "RTX A5000"), ("a6000", "RTX A6000"))):
         ax.axvline(1, color=INK, lw=1, ls=":")
         seen = set()
         for r in (r for r in table("P-007") if r["gpu"] == card):
@@ -129,10 +130,10 @@ def threads():
         ax.set_ylim(bottom=0)
         ax.set_title(title, fontsize=9)
         ax.set_ylabel("Samples per second")
-    axes[1].set_xlabel("p95 latency over the limit (log scale); right of the dotted line is over the limit")
+    axes[-1].set_xlabel("p95 latency over the limit (log scale); right of the dotted line is over the limit")
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.0), fontsize=8)
-    fig.tight_layout(rect=(0, 0, 1, 0.94))
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
     save(fig, "P-007", "threads")
 
 

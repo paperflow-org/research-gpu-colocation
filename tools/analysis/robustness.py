@@ -31,7 +31,8 @@ def main(argv=None):
     for case_name, card, threads, raw in (
             ("l40s", "l40s", "default", "data/D-001/raw"), ("h200", "h200", "default", "data/D-001/raw"),
             ("l40s", "l40s", "limited", "data/D-002/raw"), ("a5000", "a5000", "default", "data/D-003/raw/default"),
-            ("a5000", "a5000", "limited", "data/D-003/raw/limited")):
+            ("a5000", "a5000", "limited", "data/D-003/raw/limited"),
+            ("a6000", "a6000", "default", "data/D-004/raw/default"), ("a6000", "a6000", "limited", "data/D-004/raw/limited")):
         if not (args.root / raw).exists():
             continue
         runs = tc.load(args.root / raw, card, p)
