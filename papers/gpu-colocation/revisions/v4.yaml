@@ -6,13 +6,14 @@ items:
     comments:
       - V-014
     reason: The H200 runs of the CPU-thread control did not start; report the
-      control on an A5000, and that its outcome turns on one setting at the
-      latency limit
+      control on an A5000 and an A6000, and how close one setting of the single
+      instance is to the latency limit on each
     visibility: internal
     status: done
     owner: kun-yu
     changes:
       - gc:D-003
+      - gc:D-004
       - gc:P-006
       - gc:P-007
       - gc:P-008

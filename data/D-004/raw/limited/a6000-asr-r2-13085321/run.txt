@@ -1,0 +1,16 @@
+job 13085321 node d3232 card a6000 model asr repeat 2 samples 256 cpus 16
+started 2026-12-28T21:12:52-05:00 commit f83d2de
+order 2x8 1x8 2x1 4x2 2x16 2x2 2x4 1x16 1x4 1x32 4x1 1x2 1x1 8x1
+arm limited
+NVIDIA RTX A6000, 570.86.15, 49140 MiB, 2 MiB
+python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0
+15f131457a426dfdec5cc7567e7bb223fe82038b126b1ee2c5714337ff14b9f0  total.sbatch
+f1d8a26ee5159b8759eeade868afa3759d043ae15b5ea72eef0398f3ce15427c  pair.sbatch
+ba97858cc34319e3aa7fad57735a749a9abe25e0b119e2792b371a52297e1ef3  worker.py
+800436b9fba6951e8ca736b167cd337c6e5e042d3baed28b14037b487145cfef  summarize.py
+job environment: 
+default torch threads 16 cores visible 16
+processes 1 torch threads per process 16
+processes 2 torch threads per process 8
+processes 4 torch threads per process 4
+processes 8 torch threads per process 2

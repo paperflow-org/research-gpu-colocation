@@ -2,7 +2,7 @@
   "id": "P-006",
   "schema_version": "1.0",
   "kind": "table",
-  "title": "Speech recognition on L40S and A5000 with CPU threads limited (exploratory)",
+  "title": "Speech recognition on L40S, A5000 and A6000 with CPU threads limited (exploratory)",
   "question": "Does the speech recognition case change when each process of an n-process setting is limited to 16/n CPU threads?",
   "purpose": "context",
   "answers": [
@@ -21,6 +21,10 @@
     {
       "ref": "D-003",
       "sha256": "ddd4e0383f31de6f396bb4ecdcdb04d0d45d546f18866c9c56d5c0535d823377"
+    },
+    {
+      "ref": "D-004",
+      "sha256": "3579ed950b6235371d30a959951beb3c7d47bb7eef200d81c75138ddbceb829a"
     }
   ],
   "rules": [
@@ -32,15 +36,15 @@
   ],
   "code": {
     "path": "tools/analysis/thread_check.py",
-    "commit": "75d1880",
-    "sha256": "e431b5e92e570655a2992c69494df834731f6ac7d2b3f13a54433e3e0f3d1770"
+    "commit": "86f582f",
+    "sha256": "0f6dfa23c17da72f5427f6f38ebc6b3615e909bdf3a0e2a25c756ffe5dfda997"
   },
   "params": {},
   "outputs": [
     {
       "role": "data",
       "path": "data.csv",
-      "sha256": "6f1e0a52181ab4a8f2af8ee46681e45a3f6b5c74f6c62c0b8b9926ac9d47c1b4"
+      "sha256": "99327ecdb36c92d9dc4da6aba6b0d2754c45c11cf6141c8ee5f5f0df27f357bc"
     }
   ],
   "key": [
@@ -140,7 +144,7 @@
     },
     {
       "severity": "warn",
-      "text": "L40S and A5000. The H200 runs of the control never started; the A5000 has no run in D-001, and its outcome with limited threads turns on 1x4 being over the latency limit."
+      "text": "L40S, A5000 and A6000. The H200 runs of the control never started; the A5000 and the A6000 have no run in D-001. With limited threads the outcome turns on one single-process setting at the latency limit: 1x4 on the A5000, 1x8 on the A6000."
     }
   ],
   "status": "ok",
