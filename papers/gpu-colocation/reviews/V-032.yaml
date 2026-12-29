@@ -1,0 +1,12 @@
+id: V-032
+schema_version: "1.0"
+on: v4
+label: codex-methods
+reviewer: ai
+agent: codex
+gist: The A6000 verdict requires stable leave-one-out outcomes. Specify whether four-run intervals use a t critical value for 3 degrees of freedom or retain the frozen five-run value.
+concerns:
+  - PS-11
+  - gc:P-008
+  - gc:replica-gain
+disposition: pending

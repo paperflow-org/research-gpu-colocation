@@ -1,0 +1,11 @@
+id: V-031
+schema_version: "1.0"
+on: v4
+label: codex-methods
+reviewer: ai
+agent: codex
+gist: The speech workload cannot be reconstructed from “one court recording” and clip spacing. Identify the recording, first clip offset, channel selection and resampling procedure.
+concerns:
+  - PS-4
+  - gc:D-001
+disposition: pending

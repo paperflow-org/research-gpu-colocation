@@ -1,0 +1,12 @@
+id: V-030
+schema_version: "1.0"
+on: v4
+label: codex-methods
+reviewer: ai
+agent: codex
+gist: H-006 requires a prediction before replicas run, but single and replica settings were shuffled together. Check whether a separate single-only profile gives the same batch and busy-share class.
+concerns:
+  - gc:H-006
+  - PS-2
+  - PS-4
+disposition: pending
