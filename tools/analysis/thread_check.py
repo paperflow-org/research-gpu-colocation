@@ -5,9 +5,9 @@ Exploratory: not part of the rule. Writes products/P-006/data.csv (one row per c
 rule replica-gain computes it, and the setting with several processes nearest the limit) and products/P-007/data.csv
 (one row per card and setting: throughput, p95 over the limit and CPU cores busy, both ways). Standard library only.
 
-L40S is compared across D-001 and D-002. A5000 and A6000 are cards D-001 has no run on, with both thread settings from D-003 and D-004.
+L40S is compared across D-001 and D-002, and again as l40s-paired within D-005, where the two settings took turns on one node. A5000 and A6000 are cards D-001 has no run on, with both thread settings from D-003 and D-004.
 
-usage: thread_check.py [--root <study root>] [--cards <l40s|a5000|a6000> ...]
+usage: thread_check.py [--root <study root>] [--cards <l40s|l40s-paired|a5000|a6000> ...]
 """
 import argparse, json, statistics
 from pathlib import Path
@@ -17,7 +17,8 @@ import replica_gain as rg
 # case: the card in the run names, then the raw folder with default threads and the one with limited threads
 SOURCES = {"l40s": ("l40s", "data/D-001/raw", "data/D-002/raw"),
            "a5000": ("a5000", "data/D-003/raw/default", "data/D-003/raw/limited"),
-           "a6000": ("a6000", "data/D-004/raw/default", "data/D-004/raw/limited")}
+           "a6000": ("a6000", "data/D-004/raw/default", "data/D-004/raw/limited"),
+           "l40s-paired": ("l40s", "data/D-005/raw/default", "data/D-005/raw/limited")}
 
 
 def load(raw, card, p):

@@ -8,6 +8,8 @@ method:
   cites: []
   collect: "tools/hpc/threads/drive-pair.sbatch and pair.sbatch on Explorer"
 runs: runs.csv
+collected_by: kun-yu
+collected_at: 2026-12-29
 raw:
   storage: git
   readonly: true

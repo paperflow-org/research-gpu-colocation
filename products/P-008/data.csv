@@ -34,3 +34,13 @@ a6000,limited,2,2x8,1.249492,1x4,2x4,1.709689,1x8,2x4,1.023265,refutes
 a6000,limited,3,2x8,1.231778,1x8,2x4,0.989489,1x8,2x4,1.042822,refutes
 a6000,limited,4,2x8,1.195180,1x8,2x4,1.041795,1x8,2x4,1.029478,refutes
 a6000,limited,5,2x8,1.247393,1x8,2x4,1.030483,1x8,2x4,1.032292,refutes
+l40s-paired,default,1,2x4,1.627681,1x4,none,0.000000,1x4,none,0.000000,refutes
+l40s-paired,default,2,2x4,1.468241,1x4,none,0.000000,1x4,none,0.000000,refutes
+l40s-paired,default,3,2x4,1.585953,1x4,none,0.000000,1x4,none,0.000000,refutes
+l40s-paired,default,4,2x4,1.621934,1x4,none,0.000000,1x4,none,0.000000,refutes
+l40s-paired,default,5,2x4,1.571387,1x4,none,0.000000,1x4,none,0.000000,refutes
+l40s-paired,limited,1,2x4,1.180407,1x4,2x2,1.054616,1x4,2x2,1.003434,refutes
+l40s-paired,limited,2,2x4,0.992394,1x4,2x4,1.560859,1x4,2x2,1.021287,refutes
+l40s-paired,limited,3,2x4,0.985092,1x4,2x4,1.506568,1x4,2x2,1.010398,refutes
+l40s-paired,limited,4,2x4,1.029287,1x4,2x2,0.970035,1x4,2x2,1.024626,refutes
+l40s-paired,limited,5,2x4,1.098329,1x4,2x2,1.036646,1x4,2x2,1.007755,refutes

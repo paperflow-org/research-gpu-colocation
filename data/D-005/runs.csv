@@ -1,1 +1,11 @@
 run_id,started,finished,job_id,code_version,env,status,notes
+l40s-asr-r1-13089367,2026-12-28T23:39:04-05:00,2026-12-29T00:00:38-05:00,13089367,46ea5a4,NVIDIA L40S; driver 595.58.03; node d4050; python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0,complete,default threads
+l40s-asr-r1-13089368,2026-12-29T00:01:54-05:00,2026-12-29T00:19:40-05:00,13089368,46ea5a4,NVIDIA L40S; driver 595.58.03; node d4050; python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0,complete,limited threads
+l40s-asr-r2-13089369,2026-12-29T00:20:45-05:00,2026-12-29T00:37:48-05:00,13089369,46ea5a4,NVIDIA L40S; driver 595.58.03; node d4050; python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0,complete,default threads
+l40s-asr-r2-13090415,2026-12-29T00:42:16-05:00,2026-12-29T00:57:33-05:00,13090415,46ea5a4,NVIDIA L40S; driver 595.58.03; node d4050; python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0,complete,limited threads
+l40s-asr-r3-13091952,2026-12-29T00:58:44-05:00,2026-12-29T01:16:59-05:00,13091952,46ea5a4,NVIDIA L40S; driver 595.58.03; node d4050; python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0,complete,default threads
+l40s-asr-r3-13092532,2026-12-29T01:12:51-05:00,2026-12-29T01:28:51-05:00,13092532,46ea5a4,NVIDIA L40S; driver 595.58.03; node d4050; python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0,complete,limited threads
+l40s-asr-r4-13094604,2026-12-29T01:17:24-05:00,2026-12-29T01:34:26-05:00,13094604,46ea5a4,NVIDIA L40S; driver 595.58.03; node d4050; python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0,complete,default threads
+l40s-asr-r4-13097446,2026-12-29T01:30:01-05:00,2026-12-29T01:45:31-05:00,13097446,46ea5a4,NVIDIA L40S; driver 595.58.03; node d4050; python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0,complete,limited threads
+l40s-asr-r5-13099224,2026-12-29T01:46:09-05:00,2026-12-29T02:03:38-05:00,13099224,46ea5a4,NVIDIA L40S; driver 595.58.03; node d4050; python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0,complete,default threads
+l40s-asr-r5-13099841,2026-12-29T01:47:19-05:00,2026-12-29T02:03:02-05:00,13099841,46ea5a4,NVIDIA L40S; driver 595.58.03; node d4050; python 3.13.5 torch 2.11.0+cu128 transformers 5.20.2 diffusers 0.43.0,complete,limited threads
