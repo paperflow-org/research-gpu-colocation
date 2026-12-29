@@ -1,0 +1,69 @@
+schema_version: "1.0"
+version: v5
+from: v4
+items:
+  - id: A-1
+    comments:
+      - V-025
+      - V-029
+      - V-028
+    reason: Rerun both L40S thread settings in turn on one node, disclose the earlier node and driver differences, and check the common latency limit
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - gc:D-005
+      - gc:P-006
+      - gc:P-007
+      - gc:P-008
+      - gc:R-4
+      - gc:H-006
+      - PS-11
+      - PS-1
+      - PS-4
+      - PS-7
+      - PS-8
+      - PS-9
+  - id: A-2
+    comments:
+      - V-026
+    reason: Compare the thread-limited runs without the latency limit, best against best and matched pairs
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - gc:P-009
+      - gc:R-4
+      - PS-11
+      - PS-7
+  - id: A-3
+    comments:
+      - V-027
+    reason: Shorten the abstract to the verdict, the CPU confound and the control outcome
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - PS-1
+  - id: A-4
+    comments:
+      - V-023
+      - V-024
+      - V-030
+    reason: State as limitations the unrerun text and image cases, the dependence of the limit on the clips and the shuffled single and replica settings
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - PS-8
+  - id: A-5
+    comments:
+      - V-031
+      - V-032
+    reason: Name the speech recording and its processing, and the t value of the four-run intervals
+    visibility: internal
+    status: done
+    owner: kun-yu
+    changes:
+      - PS-4
+      - PS-11

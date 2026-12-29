@@ -6,6 +6,11 @@
 ARG VIEWER_IMAGE=paperflow-viewer:local
 
 FROM ${VIEWER_IMAGE} AS build
+# The viewer cuts a data table in a paper's PDF after 40 rows and has no setting for it; this study has longer ones.
+# The grep fails the build if the viewer changes that line, so the patch cannot silently stop applying.
+USER root
+RUN grep -q 'options.maxRows ?? 40' /app/src/typeset/paper.ts && sed -i 's/options.maxRows ?? 40/options.maxRows ?? 100/' /app/src/typeset/paper.ts
+USER node
 # The whole repository, .git included: the viewer asks Git about the study and its snapshots.
 COPY --chown=node:node . /study
 RUN OUT_DIR=/tmp/out entrypoint.sh build

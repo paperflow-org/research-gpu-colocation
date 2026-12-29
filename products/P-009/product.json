@@ -1,0 +1,114 @@
+{
+  "id": "P-009",
+  "schema_version": "1.0",
+  "kind": "table",
+  "title": "Speech recognition with CPU threads limited, without the latency limit (exploratory)",
+  "question": "With threads limited and no latency limit, do several processes serve more than one batched instance?",
+  "purpose": "context",
+  "answers": [
+    "Q-008"
+  ],
+  "tests": [],
+  "inputs": [
+    {
+      "ref": "D-001",
+      "sha256": "77a537edf129474127a40315a5b733611a94ca2d387ee0054265255e887e6371"
+    },
+    {
+      "ref": "D-002",
+      "sha256": "caf6a0b225b091f956d2084e42586d5eaf9436d8804d6a49e9dd34b0ecba2553"
+    },
+    {
+      "ref": "D-003",
+      "sha256": "ddd4e0383f31de6f396bb4ecdcdb04d0d45d546f18866c9c56d5c0535d823377"
+    },
+    {
+      "ref": "D-004",
+      "sha256": "3579ed950b6235371d30a959951beb3c7d47bb7eef200d81c75138ddbceb829a"
+    },
+    {
+      "ref": "D-005",
+      "sha256": "ba6dbff48e8b1688861581ee2388e305cd71ee00f1945984b734054852022b74"
+    }
+  ],
+  "rules": [
+    {
+      "name": "replica-gain",
+      "version": 1,
+      "sha256": "ad07affb6a6565347270c8d41fe250a647918e9dd9428fb0e71826a4d636906e"
+    }
+  ],
+  "code": {
+    "path": "tools/analysis/pairs.py",
+    "commit": "071639c",
+    "sha256": "21e4b42ebbf452ae9c95e7839eecae52e0ed6f7bb779e386d57332f009d45741"
+  },
+  "params": {},
+  "outputs": [
+    {
+      "role": "data",
+      "path": "data.csv",
+      "sha256": "8cc6ae6a9a3193dee84dffb44bf9946d4ea199a70f7a97c71917f271bd50f235"
+    }
+  ],
+  "key": [
+    "gpu",
+    "comparison"
+  ],
+  "columns": [
+    {
+      "name": "gpu",
+      "type": "string",
+      "role": "key",
+      "label": "GPU"
+    },
+    {
+      "name": "comparison",
+      "type": "string",
+      "role": "key",
+      "label": "Comparison"
+    },
+    {
+      "name": "multi",
+      "type": "string",
+      "role": "label",
+      "label": "Several processes"
+    },
+    {
+      "name": "single",
+      "type": "string",
+      "role": "label",
+      "label": "One instance"
+    },
+    {
+      "name": "g",
+      "type": "float",
+      "role": "measure",
+      "label": "Ratio",
+      "format": "0.000"
+    },
+    {
+      "name": "g_low",
+      "type": "float",
+      "role": "measure",
+      "label": "Ratio low",
+      "format": "0.000"
+    },
+    {
+      "name": "g_high",
+      "type": "float",
+      "role": "measure",
+      "label": "Ratio high",
+      "format": "0.000"
+    }
+  ],
+  "limits": [
+    {
+      "severity": "warn",
+      "text": "Exploratory: an analysis chosen after the data and a review. It ignores the latency limit and does not change the recorded verdict."
+    }
+  ],
+  "status": "ok",
+  "built_by": "kun-yu",
+  "built_at": "2026-12-29"
+}

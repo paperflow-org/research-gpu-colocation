@@ -11,4 +11,6 @@ concerns:
   - PS-4
   - gc:D-002
   - gc:P-006
-disposition: pending
+disposition: addressed
+response: "Disclosed the node and driver differences and reran both settings on L40S in turn on one node (D-005), with the reading fixed beforehand. The outcome is the same."
+responded_by: kun-yu

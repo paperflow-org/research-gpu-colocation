@@ -9,4 +9,6 @@ concerns:
   - gc:H-006
   - PS-2
   - PS-4
-disposition: pending
+disposition: partly
+response: "Disclosed that single and replica settings were shuffled in one job. A separate single-only profile was not run."
+responded_by: kun-yu

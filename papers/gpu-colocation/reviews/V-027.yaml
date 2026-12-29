@@ -9,4 +9,6 @@ gist: "The abstract is too dense to follow: four cards, two thread modes, many i
 concerns:
   - PS-1
   - gc:H-006
-disposition: pending
+disposition: addressed
+response: "Rewrote the abstract around the verdict, the CPU confound and the three-card outcome; card details stay in the results."
+responded_by: kun-yu

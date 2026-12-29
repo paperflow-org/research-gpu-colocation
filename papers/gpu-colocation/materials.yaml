@@ -29,7 +29,9 @@ items:
   - {ref: gc:D-002, role: method, note: "Exploratory control: CPU threads limited, L40S runs"}
   - {ref: gc:D-003, role: method, note: "Exploratory control: both thread settings, A5000 runs"}
   - {ref: gc:D-004, role: method, note: "Exploratory control: both thread settings, A6000 runs"}
+  - {ref: gc:D-005, role: method, note: "Exploratory control: both thread settings in turn on one L40S node"}
   - {ref: gc:R-4, role: limits}
   - {ref: gc:P-006, role: limits, note: "Exploratory: the speech case with threads limited, L40S, A5000 and A6000"}
+  - {ref: gc:P-009, role: limits, note: "Exploratory: the thread-limited runs without the latency limit"}
   - {ref: gc:P-007, role: limits, note: "Exploratory: every setting as run and with threads limited"}
   - {ref: gc:P-008, role: limits, note: "Exploratory: the speech cases run by run"}

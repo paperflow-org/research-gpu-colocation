@@ -2,7 +2,7 @@
   "id": "P-007",
   "schema_version": "1.0",
   "kind": "table",
-  "title": "Speech recognition on L40S, A5000 and A6000: every setting, as run and with threads limited (exploratory)",
+  "title": "Speech recognition on L40S (twice), A5000 and A6000: every setting, as run and with threads limited (exploratory)",
   "question": "How do throughput, latency and CPU use of every setting change with the thread limit?",
   "purpose": "context",
   "answers": [
@@ -25,6 +25,10 @@
     {
       "ref": "D-004",
       "sha256": "3579ed950b6235371d30a959951beb3c7d47bb7eef200d81c75138ddbceb829a"
+    },
+    {
+      "ref": "D-005",
+      "sha256": "ba6dbff48e8b1688861581ee2388e305cd71ee00f1945984b734054852022b74"
     }
   ],
   "rules": [
@@ -36,15 +40,15 @@
   ],
   "code": {
     "path": "tools/analysis/thread_check.py",
-    "commit": "86f582f",
-    "sha256": "0f6dfa23c17da72f5427f6f38ebc6b3615e909bdf3a0e2a25c756ffe5dfda997"
+    "commit": "071639c",
+    "sha256": "ba429e81a78afb026ccd169773e71b8d83741b32cfc3ba7b5bdfc29d01b22fae"
   },
   "params": {},
   "outputs": [
     {
       "role": "data",
       "path": "data.csv",
-      "sha256": "4c071a73ddaf8d9c8875b01be1cd6cac59d22b25463d09a0364b23954be94282"
+      "sha256": "16c0922e550f8d0c550d74d9bcb40a362a0a75e182ca180a015c8e68f676c5d6"
     },
     {
       "role": "chart",
@@ -124,5 +128,5 @@
   ],
   "status": "ok",
   "built_by": "kun-yu",
-  "built_at": "2026-12-28"
+  "built_at": "2026-12-29"
 }

@@ -8,4 +8,6 @@ gist: The speech workload cannot be reconstructed from “one court recording”
 concerns:
   - PS-4
   - gc:D-001
-disposition: pending
+disposition: addressed
+response: "Named the recording, the start of the first clip, the spacing, the downmix and the resampling."
+responded_by: kun-yu

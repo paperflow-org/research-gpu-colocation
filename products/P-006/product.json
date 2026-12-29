@@ -2,7 +2,7 @@
   "id": "P-006",
   "schema_version": "1.0",
   "kind": "table",
-  "title": "Speech recognition on L40S, A5000 and A6000 with CPU threads limited (exploratory)",
+  "title": "Speech recognition on L40S (twice), A5000 and A6000 with CPU threads limited (exploratory)",
   "question": "Does the speech recognition case change when each process of an n-process setting is limited to 16/n CPU threads?",
   "purpose": "context",
   "answers": [
@@ -25,6 +25,10 @@
     {
       "ref": "D-004",
       "sha256": "3579ed950b6235371d30a959951beb3c7d47bb7eef200d81c75138ddbceb829a"
+    },
+    {
+      "ref": "D-005",
+      "sha256": "ba6dbff48e8b1688861581ee2388e305cd71ee00f1945984b734054852022b74"
     }
   ],
   "rules": [
@@ -36,15 +40,15 @@
   ],
   "code": {
     "path": "tools/analysis/thread_check.py",
-    "commit": "86f582f",
-    "sha256": "0f6dfa23c17da72f5427f6f38ebc6b3615e909bdf3a0e2a25c756ffe5dfda997"
+    "commit": "071639c",
+    "sha256": "ba429e81a78afb026ccd169773e71b8d83741b32cfc3ba7b5bdfc29d01b22fae"
   },
   "params": {},
   "outputs": [
     {
       "role": "data",
       "path": "data.csv",
-      "sha256": "99327ecdb36c92d9dc4da6aba6b0d2754c45c11cf6141c8ee5f5f0df27f357bc"
+      "sha256": "b2db3b0ca3b602237ee5bb652f3320de95d8e4144f89a014257f38f1884cc8f2"
     }
   ],
   "key": [
@@ -144,10 +148,10 @@
     },
     {
       "severity": "warn",
-      "text": "L40S, A5000 and A6000. The H200 runs of the control never started; the A5000 and the A6000 have no run in D-001. With limited threads the outcome turns on one single-process setting at the latency limit: 1x4 on the A5000, 1x8 on the A6000."
+      "text": "L40S, A5000 and A6000; l40s-paired repeats L40S with both settings in turn on one node. The H200 runs of the control never started; the A5000 and the A6000 have no run in D-001. With limited threads the outcome turns on one single-process setting at the latency limit: 1x4 on the A5000, 1x8 on the A6000."
     }
   ],
   "status": "ok",
   "built_by": "kun-yu",
-  "built_at": "2026-12-28"
+  "built_at": "2026-12-29"
 }

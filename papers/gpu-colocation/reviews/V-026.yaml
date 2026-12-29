@@ -11,4 +11,6 @@ concerns:
   - PS-11
   - gc:P-005
   - gc:P-007
-disposition: pending
+disposition: addressed
+response: "Added P-009: the thread-limited runs without the latency limit, best against best and 2xb against 1x2b, with intervals."
+responded_by: kun-yu

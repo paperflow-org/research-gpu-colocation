@@ -11,4 +11,6 @@ concerns:
   - PS-8
   - gc:D-001
   - gc:replica-gain
-disposition: pending
+disposition: partly
+response: "Reported the spread of 1x1 call times between clips and that the limit depends on the clips drawn. The limit was not tested on more varied audio; stated as not done."
+responded_by: kun-yu

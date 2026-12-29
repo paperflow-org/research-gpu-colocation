@@ -12,4 +12,6 @@ concerns:
   - PS-8
   - gc:P-001
   - gc:P-006
-disposition: pending
+disposition: partly
+response: "Stated as a limitation: text and image were not rerun with limited threads. A text process kept about one core busy and eight image processes up to about half of the sixteen, so CPU competition may affect them too."
+responded_by: kun-yu

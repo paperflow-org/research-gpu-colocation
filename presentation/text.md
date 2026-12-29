@@ -53,6 +53,16 @@ The margin on the latency limit is small. `2x4` is fast enough to turn the case,
 
 The same table covers the two speech recognition cases as run. Leaving out any one run leaves both refuting. On `H200`, without run `2` the setting `2x1` comes within the limit, with `G` of {{cell:P-008#h200|default|2@without_g}}.
 
+## r-4-paired
+
+The `L40S` comparison above sets limited runs against runs made on other days, partly on another node and driver. We therefore ran both settings again on `L40S`, five times each and in turn on one node, with the reading fixed before the runs. With threads as before, `G` was {{cell:P-006#l40s-paired|default@g}} and `2x1` was at {{cell:P-007#l40s-paired|2x1@p95_over_limit_default}} times the limit. With threads limited, `2x1` was at {{cell:P-007#l40s-paired|2x1@p95_over_limit_limited}} times the limit and `G` was {{cell:P-006#l40s-paired|limited@g}} (`95%` interval {{cell:P-006#l40s-paired|limited@g_low}} to {{cell:P-006#l40s-paired|limited@g_high}}), with `s` of {{cell:P-006#l40s-paired|limited@s}}. Leaving out any one run changes neither outcome. By the reading fixed beforehand, limiting the threads does not remove the refuting case, as in the first comparison.
+
+Each set of runs takes its latency limit from its own `1x1`. Judged against the limit of the runs as before, `1x4` and `1x8` of the repeated runs fall on the same side in both sets.
+
+## r-4-nolimit
+
+The last table, made after a review, ignores the latency limit in the thread-limited runs. It sets the best setting with several processes against the best single instance, and each two-process setting `2xb` against one instance at batch `2b`. On the repeated `L40S` runs the best-against-best ratio was {{cell:P-009#l40s-paired|best@g}} (`95%` interval {{cell:P-009#l40s-paired|best@g_low}} to {{cell:P-009#l40s-paired|best@g_high}}), on the `A5000` {{cell:P-009#a5000|best@g}} and on the `A6000` {{cell:P-009#a6000|best@g}}. Two processes at batch `1` served a little more than one instance at batch `2`; at larger batches the ratios are close to one.
+
 ## r-4-a5000
 
 On the `A5000` with threads as before, speech recognition was an idle case (`s` {{cell:P-006#a5000|default@s}}) and `G` was {{cell:P-006#a5000|default@g}} (CI {{cell:P-006#a5000|default@g_low}} to {{cell:P-006#a5000|default@g_high}}), so this card shows the same pattern as the two cards of the rule. With threads limited, `4x1` fell from {{cell:P-007#a5000|4x1@p95_over_limit_default}} to {{cell:P-007#a5000|4x1@p95_over_limit_limited}} times the limit and from {{cell:P-007#a5000|4x1@cores_default}} to {{cell:P-007#a5000|4x1@cores_limited}} busy cores. The case was still idle (`s` {{cell:P-006#a5000|limited@s}}) and `G` was {{cell:P-006#a5000|limited@g}} (CI {{cell:P-006#a5000|limited@g_low}} to {{cell:P-006#a5000|limited@g_high}}), above {{literal: 1.2}}. By the reading fixed beforehand, CPU threading accounts at least in part for the pattern on this card.

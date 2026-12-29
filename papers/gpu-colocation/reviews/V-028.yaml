@@ -8,4 +8,6 @@ gist: Each thread condition uses its own 1x1 latency limit. Report absolute p95s
 concerns:
   - PS-11
   - gc:P-007
-disposition: pending
+disposition: addressed
+response: "The report now says that judging the repeated runs against the limit of the runs as before leaves 1x4 and 1x8 on the same side."
+responded_by: kun-yu

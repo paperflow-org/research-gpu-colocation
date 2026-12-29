@@ -9,4 +9,6 @@ concerns:
   - PS-11
   - gc:P-008
   - gc:replica-gain
-disposition: pending
+disposition: addressed
+response: "Stated that the four-run intervals keep the frozen value 2.776 and that 3.182 gives the same outcomes."
+responded_by: kun-yu
