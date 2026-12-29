@@ -1,6 +1,6 @@
 # AGENTS.md
 
-A Paperflow study (`STUDY.yaml`, name `gpu-colocation`) of when several small models should share one GPU and which resource caps them. The repository root is the study root; `papers/gpu-colocation/` is the paper that draws on it. `notes/study-design.md` holds the plan that is not yet a study record.
+A Paperflow study (`STUDY.yaml`, name `gpu-colocation`) of when several small models should share one GPU and which resource caps them. The repository root is the study root; `papers/gpu-colocation/` is the paper that draws on it. `notes/study-design.md` holds the working design notes, including the models and requests of D-001; where it differs from `rules/replica-gain.yaml`, the rule wins. `tools/analysis/` turns the runs in `data/` into the product tables and draws the figures.
 
 ## Rules
 
