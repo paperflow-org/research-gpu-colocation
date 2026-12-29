@@ -1,0 +1,14 @@
+id: V-026
+schema_version: "1.0"
+on: v4
+label: claude-referee
+reviewer: ai
+agent: claude
+model: claude-opus-5-6
+gist: The no-limit comparison uses only runs with CPU contention, yet G in the control hinges on which settings pass a cutoff. Add no-limit G and matched pairs (2xb vs 1x2b) with intervals for limited runs.
+concerns:
+  - PS-10
+  - PS-11
+  - gc:P-005
+  - gc:P-007
+disposition: pending

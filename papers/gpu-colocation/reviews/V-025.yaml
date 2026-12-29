@@ -1,0 +1,14 @@
+id: V-025
+schema_version: "1.0"
+on: v4
+label: claude-referee
+reviewer: ai
+agent: claude
+model: claude-opus-5-6
+gist: L40S limited runs were made after the default runs, not in turn as on A5000/A6000, so node, driver or drift may add to the thread effect. Report nodes and drivers for both sets, or rerun interleaved.
+concerns:
+  - PS-11
+  - PS-4
+  - gc:D-002
+  - gc:P-006
+disposition: pending

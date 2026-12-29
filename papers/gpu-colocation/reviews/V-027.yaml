@@ -1,0 +1,12 @@
+id: V-027
+schema_version: "1.0"
+on: v4
+label: claude-referee
+reviewer: ai
+agent: claude
+model: claude-opus-5-6
+gist: "The abstract is too dense to follow: four cards, two thread modes, many intervals and post hoc caveats bury the answer. Give the verdict, the CPU confound and the L40S tie; move card details to PS-11."
+concerns:
+  - PS-1
+  - gc:H-006
+disposition: pending
